@@ -13,7 +13,7 @@
 /* Isometric host-machine visualization, restored from the original prototype */
 .scene-panel{margin:0 0 14px}
 .scene-stage{padding:10px 14px 14px;background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--accent) 9%,var(--panel)) 0%,var(--panel) 68%)}
-#scene{display:block;width:100%;height:auto;max-height:390px;overflow:visible}
+#scene{display:block;width:100%;height:auto;max-height:430px;overflow:visible}
 .scene-legend{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;padding:0 4px;color:var(--muted);font-size:10px}
 .scene-legend span{display:inline-flex;align-items:center;gap:6px}
 .scene-dot{width:7px;height:7px;border-radius:2px;background:var(--teal)}
@@ -35,7 +35,7 @@
 .flow{stroke:var(--amber);stroke-width:1.8;fill:none;stroke-dasharray:4 5;animation:sceneFlow 1.1s linear infinite}
 @keyframes sceneFlow{to{stroke-dashoffset:-9}}
 .chipbox{fill:var(--panel2);stroke:var(--line);stroke-width:1}
-@media(max-width:800px){.scene-stage{padding:8px 8px 12px}#scene{max-height:310px}}
+@media(max-width:800px){.scene-stage{padding:8px 8px 12px}#scene{max-height:350px}}
 @media(prefers-reduced-motion:reduce){.drop,.bob,.flow{animation:none!important}}
 
 </style>
@@ -50,7 +50,20 @@
   <div class="panelhead"><b>Your host machine · live container map</b><span id="sceneHostCount" style="font-size:10px;color:var(--muted)">0 containers</span></div>
   <div class="scene-stage">
     <svg id="scene" viewBox="0 0 420 292" role="img" aria-label="Isometric host machine showing running and stopped containers">
-      <g id="sceneG"></g>
+      <g id="sceneG">
+<polygon points="69,138 210,67 351,138 210,209" fill="#26364c" stroke="#53647b" stroke-width="1.2"/>
+<polygon points="69,138 210,209 210,226 69,155" fill="#172337" stroke="#53647b"/>
+<polygon points="210,209 351,138 351,155 210,226" fill="#101a2a" stroke="#53647b"/>
+<path d="M116 162L210 115L304 162M163 185L257 138M116 115L210 162L304 115" fill="none" stroke="#53647b" opacity=".7"/>
+<g transform="translate(161 83)">
+<polygon points="0,18 34,1 68,18 34,36" fill="#5bd9bd" stroke="#d1fff4"/>
+<polygon points="0,18 34,36 34,75 0,57" fill="#229b86" stroke="#d1fff4"/>
+<polygon points="34,36 68,18 68,57 34,75" fill="#147764" stroke="#d1fff4"/>
+<text x="34" y="95" text-anchor="middle" fill="#edf3fc" font-size="10" font-weight="700">web · running</text>
+</g>
+<g transform="translate(14 12)"><rect width="112" height="28" rx="14" fill="#162236" stroke="#53647b"/><circle cx="15" cy="14" r="4" fill="#ff7955"/><text x="28" y="18" fill="#edf3fc" font-size="10">image registry</text></g>
+<text x="210" y="258" text-anchor="middle" fill="#9aabc2" font-size="10">HOST MACHINE · SHARED KERNEL</text>
+</g>
     </svg>
     <div class="scene-legend">
       <span><i class="scene-dot"></i> Running container</span>
