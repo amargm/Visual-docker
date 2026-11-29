@@ -2,6 +2,10 @@
 
 A mobile-first, static learning map and browser-based practice lab for the Docker and Kubernetes curriculum.
 
+## Start here
+
+Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last Run level you visited. You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
+
 ## Run locally
 
 Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`.
@@ -31,6 +35,14 @@ The repository is configured to publish from the `main` branch root. Every push 
 
 > The lab is an educational simulator, not a Docker daemon. It does not pull images, create real containers, or consume host resources.
 
-## Later sprints
+## Sprint 3 — Learning entry, spaced review and checkpoints
 
-Spaced-review scheduling, checkpoint quizzes, Docker Build/Connect/Assemble labs, Kubernetes labs, operations and capstone work remain planned.
+- Prominent Start learning and Resume actions on the home screen
+- Ordered curriculum path across the course parts
+- Last-visited Run level is saved for Resume
+- Review queue schedules concepts marked Learning or Solid (1, 3, 7 and 14-day intervals)
+- Seven checkpoint knowledge checks with immediate explanations and saved best scores
+
+## Remaining curriculum work
+
+Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Capstone lessons are not yet implemented. Their curriculum outlines and checkpoint integrated tasks are visible in the map.
