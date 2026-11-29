@@ -40,7 +40,8 @@ The repository is configured to publish from the `main` branch root. Every push 
 - Prominent Start learning and Resume actions on the home screen
 - Ordered curriculum path across the course parts
 - Last-visited Run level is saved for Resume
-- Review queue schedules concepts marked Learning or Solid (1, 3, 7 and 14-day intervals)
+- Recall warm-ups appear before levels using their prerequisite cards, plus cards missed in prior checkpoint quizzes (up to three per warm-up)
+- Correct recall removes a missed card; incorrect recall keeps it in the queue for the next level
 - Seven checkpoint knowledge checks with immediate explanations and saved best scores
 
 ## Remaining curriculum work
