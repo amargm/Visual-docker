@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="description" content="Dockside — a visual, problem-led Docker and Kubernetes learning path.">
+<title>Dockside — Container Landscape</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--bg2:#0d1422;--panel:#111b2b;--panel2:#162236;--ink:#edf3fc;--muted:#9aabc2;--dim:#647790;--line:#26364c;--accent:#ff7955;--accent2:#ffad7c;--teal:#4bd4b4;--amber:#f3bd59;--blue:#86aaff;--shadow:0 22px 60px #0006;--radius:20px}
+:root[data-theme=light]{color-scheme:light;--bg:#edf1f6;--bg2:#f7f9fc;--panel:#fff;--panel2:#f7f9fc;--ink:#142238;--muted:#53677f;--dim:#788ba2;--line:#dbe3ed;--accent:#d9512d;--accent2:#f08059;--teal:#078e75;--amber:#a76b08;--blue:#4269c4;--shadow:0 20px 50px #22334b18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}a{color:inherit}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 8% 0%,#ff79551c,transparent 32%),radial-gradient(ellipse at 92% 20%,#547eff15,transparent 30%),var(--bg)}
+.wrap{width:min(1160px,100% - 36px);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.topinner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.04em}.brandmark{width:31px;height:31px;border-radius:10px;background:linear-gradient(145deg,var(--accent2),var(--accent));display:grid;place-items:center;color:#24110c;font-size:17px;box-shadow:0 7px 20px #ff795533}.brand small{display:block;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-top:-2px}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700;transition:.2s}.btn:hover{border-color:var(--accent);transform:translateY(-1px)}.btn.primary{border:0;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#25120d;box-shadow:0 9px 24px #ff79552b}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+main{padding:30px 0 70px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch;margin-bottom:26px}.hero-copy{padding:18px 0}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.06em;margin:12px 0 14px;max-width:650px}.hero h1 span{color:var(--accent)}.hero p{max-width:590px;color:var(--muted);font-size:15px;margin:0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.stat{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 15px;min-width:105px}.stat b{display:block;font-size:23px;letter-spacing:-.04em;line-height:1.15}.stat small{color:var(--dim);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.progress-card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.progress-card{padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px}.progress-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.progress-top strong{font-size:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:10px;color:var(--muted);font-weight:700}.progress-number{font-size:46px;line-height:1;font-weight:850;letter-spacing:-.06em;margin:22px 0 5px}.progress-number small{font-size:15px;color:var(--dim);letter-spacing:0}.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--amber));border-radius:99px;transition:width .4s}.progress-foot{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-top:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 14px;flex-wrap:wrap}.section-head h2{font-size:24px;letter-spacing:-.04em;margin:4px 0 0}.section-head p{margin:0;color:var(--muted);font-size:12px}.panel{padding:20px;margin-bottom:18px}.map-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:10px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:10px;height:10px;border-radius:3px;border:1px solid var(--dim)}.swatch.solid{background:var(--accent);border-color:var(--accent)}.swatch.learning{background:var(--amber);border-color:var(--amber)}
+.domain{display:grid;grid-template-columns:145px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.domain:first-child{border-top:0}.domain-name{min-width:0}.domain-name b{display:block;font-size:12px}.domain-name small{color:var(--dim);font-size:10px}.tiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.tile{min-width:0;height:35px;border:1px solid var(--line);border-radius:9px;background:var(--bg2);color:var(--dim);font:700 10px ui-monospace,monospace;transition:transform .16s,border-color .16s,background .16s}.tile:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}.tile.learning{background:color-mix(in srgb,var(--amber) 14%,var(--panel));border-color:var(--amber);color:var(--amber)}.tile.solid{background:linear-gradient(145deg,var(--accent2),var(--accent));border-color:transparent;color:#25120d}.tile:focus-visible{z-index:2}
+.map-hint{font-size:11px;color:var(--dim);margin:12px 0 0}
+.parts{display:grid;gap:12px}.part{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}.part-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:var(--panel2)}.part-head h3{font-size:14px;margin:0}.part-head p{font-size:10px;color:var(--dim);margin:3px 0 0}.part-body{padding:8px 12px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.level{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;border-radius:11px;padding:10px;background:transparent;min-width:0}.level:hover{background:var(--panel2);border-color:var(--line)}.level-num{width:28px;height:28px;flex:none;border-radius:9px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted)}.level-copy{min-width:0}.level-copy b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.level-copy small{display:block;color:var(--dim);font-size:9px}.level .arrow{margin-left:auto;color:var(--dim);font-size:15px}
+.checkpoints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.checkpoint{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:13px;text-align:left;min-width:0}.checkpoint:hover{border-color:var(--accent)}.checkpoint b{display:block;font-size:12px}.checkpoint small{display:block;color:var(--dim);font-size:10px;margin-top:4px}
+.footer{border-top:1px solid var(--line);padding:22px 0 10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:10px;margin-top:30px}
+.overlay{position:fixed;inset:0;z-index:50;background:#030710b8;backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:18px}.overlay.open{display:flex}.dialog{width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 90px #0009;animation:rise .22s ease}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog h2{font-size:25px;letter-spacing:-.04em;margin:10px 0}.dialog p{color:var(--muted);font-size:13px}.dialog-meta{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.close{border:1px solid var(--line);border-radius:50%;width:34px;height:34px;background:var(--panel2);font-size:18px}.status-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);font-weight:800}.status-select{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.status-select button{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:11px;background:var(--bg2)}.status-select button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--accent)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.detail-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.detail-box small{display:block;color:var(--dim);font-size:9px;text-transform:uppercase;letter-spacing:.1em}.detail-box b{font-size:12px}
+.checkpoint-view{display:none}.checkpoint-view.active{display:block}.backline{display:flex;align-items:center;gap:10px;margin-bottom:18px}.checkpoint-view h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.05em;margin:10px 0}.domain-bars{display:grid;gap:10px;margin-top:18px}.bar-row{display:grid;grid-template-columns:120px 1fr 42px;align-items:center;gap:10px;font-size:10px}.bar-row .track{height:7px}.bar-row b{font:10px ui-monospace,monospace;text-align:right;color:var(--dim)}.taskbox{border-left:3px solid var(--amber);padding:13px 15px;background:color-mix(in srgb,var(--amber) 9%,var(--panel));border-radius:0 12px 12px 0;margin-top:16px}.taskbox small{display:block;color:var(--amber);font-weight:800;text-transform:uppercase;letter-spacing:.13em;font-size:9px;margin-bottom:5px}.taskbox p{color:var(--ink);font-size:13px}
+.empty-note{color:var(--dim);font-size:11px;margin-top:12px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:12px}.hero-copy{padding:8px 0}.progress-card{min-height:170px}.domain{grid-template-columns:1fr;gap:8px}.domain-name{display:flex;justify-content:space-between;align-items:baseline}.tiles{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.tile{height:31px;font-size:9px}.part-body{grid-template-columns:1fr}.checkpoints{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.wrap{width:calc(100% - 24px)}main{padding-top:20px}.panel{padding:14px}.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.tile{height:29px}.stats{gap:7px}.stat{flex:1;min-width:0;padding:10px}.stat b{font-size:20px}.bar-row{grid-template-columns:90px 1fr 34px}.actions .btn{padding:8px 10px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<header class="topbar"><div class="wrap topinner">
+<a class="brand" href="#" id="homeLink"><span class="brandmark">◆</span><span>Dockside<small>Docker · Kubernetes</small></span></a>
+<div class="actions"><button class="btn" id="resetBtn" title="Clear local learning progress">Reset</button><button class="btn" id="themeBtn">Light theme</button></div>
+</div></header>
+<main class="wrap">
+<section id="homeView">
+<div class="hero">
+<div class="hero-copy"><div class="eyebrow">A problem-led learning path</div><h1>Explore the container <span>landscape.</span></h1><p>61 concepts. 29 levels. One connected journey from your first container to operating a Kubernetes platform. Each level begins where the previous problem left off.</p>
+<div class="stats"><div class="stat"><b id="statSolid">0</b><small>Solid concepts</small></div><div class="stat"><b id="statLearning">0</b><small>Learning</small></div><div class="stat"><b>29</b><small>Levels</small></div></div></div>
+<aside class="progress-card"><div class="progress-top"><strong>Your course coverage</strong><span class="pill" id="progressPill">Just getting started</span></div><div><div class="progress-number"><span id="percent">0</span><small>%</small></div><div class="track"><i id="progressFill"></i></div><div class="progress-foot"><span id="coveredText">0 of 61 concepts solid</span><span>61 total</span></div></div></aside>
+</div>
+<div class="section-head"><div><div class="eyebrow">The landscape</div><h2>61 concepts · 12 domains</h2></div><p>Tap any tile to inspect its place in the curriculum.</p></div>
+<section class="panel"><div class="map-head"><div class="legend"><span><i class="swatch solid"></i>Solid</span><span><i class="swatch learning"></i>Learning</span><span><i class="swatch"></i>Ahead</span></div><span class="pill">Docker 36 · Kubernetes 25</span></div><div id="landscape"></div><p class="map-hint">Greyed-out topics—Swarm, containerd internals, service mesh, operators and CRDs—are intentionally outside this curriculum.</p></section>
+<div class="section-head"><div><div class="eyebrow">Your path</div><h2>Curriculum levels</h2></div><p>Follow the dependency order; later levels unlock as the course is built.</p></div>
+<div class="parts" id="parts"></div>
+<div class="section-head"><div><div class="eyebrow">Milestones</div><h2>Checkpoints</h2></div><p>Each checkpoint reflects your current concept status.</p></div>
+<div class="checkpoints" id="checkpoints"></div>
+<footer class="footer"><span>Dockside · Curriculum v2</span><span>Progress is saved locally on this device.</span></footer>
+</section>
+<section id="checkpointView" class="checkpoint-view">
+<div class="backline"><button class="btn" id="backBtn">← Landscape</button><span class="eyebrow" id="cpEyebrow">Checkpoint</span></div>
+<div class="panel"><span class="eyebrow">Progress checkpoint</span><h1 id="cpTitle">Dockhand</h1><div class="progress-number"><span id="cpPercent">0</span><small>% covered</small></div><p id="cpSummary">Covered 0 of 61 concepts.</p><div class="track" style="margin-top:14px"><i id="cpFill"></i></div><div class="domain-bars" id="cpBars"></div>
+<div class="taskbox"><small>Integrated task</small><p id="cpTask"></p></div>
+<p class="empty-note" id="cpAhead"></p></div>
+</section>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog">
+<div class="dialog-head"><span class="eyebrow" id="dialogEyebrow">Concept detail</span><button class="close" id="closeDialog" aria-label="Close">×</button></div>
+<h2 id="dialogTitle"></h2><p id="dialogDescription"></p><div class="dialog-meta" id="dialogMeta"></div>
+<div class="detail-grid"><div class="detail-box"><small>Curriculum level</small><b id="dialogLevel"></b></div><div class="detail-box"><small>Domain</small><b id="dialogDomain"></b></div></div>
+<div style="margin-top:18px"><div class="status-label">Your review status</div><div class="status-select"><button data-status="ahead">Ahead</button><button data-status="learning">Learning</button><button data-status="solid">Solid</button></div></div>
+<div class="dialog-actions"><button class="btn primary" id="closeAndSave">Save status</button><button class="btn" id="nextConcept">Next concept →</button></div>
+</div></div>
+<script>
+const domains=[
+['A','Foundations','Docker',['Containers vs VMs','Namespaces, cgroups','Client, daemon','Image vs container','Registry']],
+['B','Running','Docker',['run, detach, -it','Lifecycle','Logs, exec','Env variables','CPU, memory limits','Restart policies']],
+['C','Images','Docker',['Layers','Dockerfile','Build cache','Tags','Push, pull','.dockerignore','Multi-stage','Slim base images']],
+['D','Data','Docker',['Ephemeral layer','Volumes','Bind mounts','tmpfs']],
+['E','Networking','Docker',['Port publishing','Default bridge','Custom nets, DNS','Host, none, overlay']],
+['F','Compose','Docker',['Services file','Networks, volumes','Depends, health','Env files, profiles']],
+['G','Production','Docker',['Non-root','Secrets','Image scanning','Log drivers','Prune, cleanup']],
+['H','Cluster basics','Kubernetes',['Control plane, nodes','kubectl, YAML','Pods','Namespaces, labels']],
+['I','Workloads','Kubernetes',['Deployment, ReplicaSet','Scaling','Self-healing','Rollout, rollback','Jobs, CronJobs','StatefulSet','DaemonSet']],
+['J','Networking','Kubernetes',['ClusterIP','NodePort, LoadBalancer','Ingress','Service DNS']],
+['K','Config and storage','Kubernetes',['ConfigMap','Secret','PV, PVC','StorageClass']],
+['L','Reliability and ops','Kubernetes',['Probes','Requests, limits','Autoscaling','Debugging','RBAC','Helm']]
+];
+const levels=[
+[1,'First container','Run','See something run before explaining it.',['A4','A5','B1'],[]],
+[2,'Manage what runs','Run','It runs. How do you check on it and keep it up?',['B2','B3','B6'],['B1']],
+[3,'Reach and configure','Run','It runs, but you cannot reach or configure it.',['E1','B4'],['B2']],
+[4,'Under the hood','Run','How is this different from a VM, and what stops it eating the host?',['A1','A2','A3','B5'],['E1','B1']],
+[5,'Your own image','Build','You only run other people’s images so far.',['C1','C2'],['B5','B2']],
+[6,'Fast, clean builds','Build','Builds are slow. What gets reused?',['C3','C6'],['C2','E1']],
+[7,'Share an image','Build','Your image lives on one laptop.',['C4','C5'],['C3','B5']],
+[8,'Ship less','Build','The image is huge. Ship only what runs.',['C7','C8'],['C5','C2','B1']],
+[9,'Data that survives','Connect','Delete a container and its data dies.',['D1','D2'],['C7','C3','B2']],
+[10,'Dev and temp data','Connect','How do you edit code live, and keep temp data off disk?',['D3','D4'],['D2','C5','E1']],
+[11,'Containers talking','Connect','Containers are isolated. How do two talk?',['E2','E3'],['D3','C7','B5']],
+[12,'Other network modes','Connect','Bridge is not the only option.',['E4'],['E3','D2','C2']],
+[13,'Describe it once','Assemble and harden','Three docker run commands per app is fragile.',['F1','F2'],['E4','D3','C3']],
+[14,'Order and configuration','Assemble and harden','The database starts after the API and crashes it.',['F3','F4'],['F1','E3','C5']],
+[15,'Safe to ship?','Assemble and harden','It works. Is it safe?',['G1','G2','G3'],['F3','E4','C7']],
+[16,'Operate it','Assemble and harden','It is live. How do you watch it and keep the disk clean?',['G4','G5'],['G1','F1','D2']],
+[17,'Many machines as one','Orchestrate','One host is a single point of failure.',['H1','H2'],['G5','F3','D3']],
+[18,'The unit of scheduling','Orchestrate','What exactly does Kubernetes place?',['H3','H4'],['H2','G1','E3']],
+[19,'Declare, don’t command','Orchestrate','Stop managing pods by hand.',['I1','I2'],['H3','G5','E4']],
+[20,'Who notices a failure','Orchestrate','A pod dies. Who reacts?',['I3'],['I2','H2','F1']],
+[21,'Release without downtime','Orchestrate','Ship v2 while users are connected.',['I4'],['I3','H3','F3']],
+[22,'Stable address','Expose and persist','Pod IPs change. How does anyone reach them?',['J1','J2'],['I4','I2','G1']],
+[23,'Discovery and entry','Expose and persist','How do services find each other, and how does the outside world get in?',['J4','J3'],['J1','I3','G5']],
+[24,'Config outside the image','Expose and persist','Config baked into images is wrong.',['K1','K2'],['J3','I4','H2']],
+[25,'Storage that outlives pods','Expose and persist','A pod restarts and its data is gone, again.',['K3','K4'],['K1','J1','H3']],
+[26,'Healthy, not just running','Run it for real','Running is not healthy, and pods must share resources fairly.',['L1','L2'],['K3','J3','I2']],
+[27,'Spikes and breakage','Run it for real','Traffic spikes and something breaks.',['L3','L4'],['L1','K1','I3']],
+[28,'Not everything is a web app','Run it for real','Batch work, databases and node agents differ.',['I5','I6','I7'],['L4','K3','I4']],
+[29,'Access and packaging','Run it for real','Who may do what, and how do you ship it all?',['L5','L6'],['I6','L1','J1']]
+];
+const checkpoints=[
+['A','Dockhand',12,'A4 B1 B2 E1 B5','Run two containers on different ports with an environment variable, limit memory on one, then stop and remove the other.'],
+['B','Cargo Maker',20,'C1 C2 C3 C4 C5 C6 C7 C8','Build, tag and push a slim image, then predict which layers rebuild after one edit.'],
+['C','Dock Engineer',27,'D1 D2 D3 D4 E1 E2 E3 E4','Run a database with a volume and an API on one network. Delete the database container, start it again, and verify data and names survive.'],
+['D','Docker Complete',36,'F1 F2 F3 F4 G1 G2 G3 G4 G5','Create one Compose app with healthchecks, a non-root user and no secret baked into the image. Diagnose why database data vanishes.'],
+['E','Harbor Operator',44,'H1 H2 H3 H4 I1 I2 I3 I4','Deploy, scale to four, kill two pods, roll out a bad image, then roll back. Predict each result first.'],
+['F','Platform Builder',52,'J1 J2 J3 J4 K1 K2 K3 K4','Put Ingress in front of a Service, configure it from a ConfigMap and Secret, and persist database data on a PVC.'],
+['Final','Port Authority',61,'L1 L2 L3 L4 L5 L6','Build and push an image, deploy three replicas with config and a PVC, expose through Ingress, roll out v2, survive a random pod kill and apply RBAC.']
+];
+const conceptMap={};const all=[];
+domains.forEach(([letter,name,track,names])=>names.forEach((name,i)=>{const id=letter+(i+1);const c={id,name,domain:name,domainName:name,group:letter,track:track,level:null};conceptMap[id]=c;all.push(c)}));
+levels.forEach(([n,title,part,why,ids])=>ids.forEach(id=>{if(conceptMap[id])conceptMap[id].level=n}));
+const domainInfo=domains.map(([letter,name,track,names])=>({letter,name,track,ids:names.map((_,i)=>letter+(i+1))}));
+const storageKey='dockside-curriculum-v2';
+let state={status:{},theme:'dark'};
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');state={...state,...saved,status:saved.status||{}}}catch(e){}
+let selectedId=null;
+const $=s=>document.querySelector(s);
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){}}
+function countStatus(s){return all.filter(c=>(state.status[c.id]||'ahead')===s).length}
+function renderMap(){const host=$('#landscape');host.innerHTML='';domainInfo.forEach(d=>{const row=document.createElement('div');row.className='domain';const label=document.createElement('div');label.className='domain-name';label.innerHTML=`<b>${d.letter} · ${d.name}</b><small>${d.track}</small>`;const tiles=document.createElement('div');tiles.className='tiles';d.ids.forEach(id=>{const c=conceptMap[id],status=state.status[id]||'ahead';const b=document.createElement('button');b.className='tile '+(status==='ahead'?'':status);b.textContent=id;b.title=`${id} · ${c.name} · ${status}`;b.setAttribute('aria-label',`${id}, ${c.name}, ${status}`);b.addEventListener('click',()=>openConcept(id));tiles.appendChild(b)});row.append(label,tiles);host.appendChild(row)})}
+function renderLevels(){const groups=[...new Set(levels.map(l=>l[2]))];$('#parts').innerHTML=groups.map((g,idx)=>{const ls=levels.filter(l=>l[2]===g);return `<section class="part"><div class="part-head"><div><h3>Part ${idx+1} · ${g}</h3><p>${ls[0][0]}–${ls[ls.length-1][0]} · ${ls.length} levels</p></div><span class="pill">${ls.reduce((n,l)=>n+l[4].length,0)} concepts introduced</span></div><div class="part-body">${ls.map(l=>`<button class="level" data-level="${l[0]}"><span class="level-num">${String(l[0]).padStart(2,'0')}</span><span class="level-copy"><b>${l[1]}</b><small>${l[4].join(' · ')}</small></span><span class="arrow">›</span></button>`).join('')}</div></section>`}).join('');$('#parts').querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>openLevel(+b.dataset.level)))}
+function renderCheckpoints(){ $('#checkpoints').innerHTML=checkpoints.map(c=>`<button class="checkpoint" data-cp="${c[0]}"><b>${c[0]==='Final'?'Final checkpoint':'Checkpoint '+c[0]} · ${c[1]}</b><small>${c[2]} concepts covered at milestone</small></button>`).join('');$('#checkpoints').querySelectorAll('[data-cp]').forEach(b=>b.addEventListener('click',()=>showCheckpoint(b.dataset.cp)))}
+function renderStats(){const solid=countStatus('solid'),learning=countStatus('learning'),pct=Math.round(solid/61*100);$('#statSolid').textContent=solid;$('#statLearning').textContent=learning;$('#percent').textContent=pct;$('#progressFill').style.width=pct+'%';$('#coveredText').textContent=`${solid} of 61 concepts solid`;$('#progressPill').textContent=solid===61?'Landscape complete':solid?`${solid} concepts secured`:'Just getting started'}
+function render(){renderStats();renderMap();renderLevels();renderCheckpoints();document.documentElement.dataset.theme=state.theme}
+function openConcept(id){selectedId=id;const c=conceptMap[id];$('#dialogEyebrow').textContent=`${c.track} · ${c.group} domain`;$('#dialogTitle').textContent=`${c.id} · ${c.name}`;$('#dialogDescription').textContent=`This concept belongs to ${c.track}. Its place in the sequence is intentional: it is introduced when the learning path needs it.`;$('#dialogLevel').textContent=c.level?`L${c.level} · ${levels[c.level-1][1]}`:'Not assigned';$('#dialogDomain').textContent=`${c.group} · ${domainInfo.find(d=>d.letter===c.group).name}`;$('#dialogMeta').innerHTML=`<span class="pill">${c.track}</span><span class="pill">${c.level?'Introduced at level '+c.level:'Not mapped'}</span>`;const current=state.status[id]||'ahead';document.querySelectorAll('[data-status]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.status===current)));$('#overlay').classList.add('open');$('#closeDialog').focus()}
+function closeDialog(){ $('#overlay').classList.remove('open');selectedId=null}
+document.querySelectorAll('[data-status]').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('[data-status]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
+function saveDialog(){if(!selectedId)return;const chosen=document.querySelector('[data-status][aria-pressed=true]')?.dataset.status||'ahead';if(chosen==='ahead')delete state.status[selectedId];else state.status[selectedId]=chosen;save();closeDialog();render()}
+function openLevel(n){const l=levels[n-1];const ids=l[4];$('#dialogEyebrow').textContent=`Part ${[...new Set(levels.map(x=>x[2]))].indexOf(l[2])+1} · ${l[2]}`;$('#dialogTitle').textContent=`L${n} · ${l[1]}`;$('#dialogDescription').textContent=l[3];$('#dialogMeta').innerHTML=`${ids.map(id=>`<span class="pill">${id} · ${conceptMap[id].name}</span>`).join('')}`;$('#dialogLevel').textContent=`Level ${n} of 29`;$('#dialogDomain').textContent=l[2];document.querySelector('.status-label').textContent='Prerequisite recall';document.querySelector('.status-select').innerHTML=(l[5].length?l[5].map(id=>`<span class="pill">${id}</span>`).join(' '):'<span class="pill">No previous cards</span>');$('#closeAndSave').textContent='Got it';$('#closeAndSave').onclick=()=>{document.querySelector('.status-label').textContent='Your review status';document.querySelector('.status-select').innerHTML='<button data-status="ahead">Ahead</button><button data-status="learning">Learning</button><button data-status="solid">Solid</button>';document.querySelectorAll('[data-status]').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('[data-status]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));$('#closeAndSave').onclick=saveDialog;closeDialog()};$('#nextConcept').style.display='none';$('#overlay').classList.add('open')}
+function showCheckpoint(key){const cp=checkpoints.find(c=>c[0]===key);if(!cp)return;$('#homeView').style.display='none';$('#checkpointView').classList.add('active');$('#cpEyebrow').textContent=key==='Final'?'Final checkpoint':`Checkpoint ${key}`;$('#cpTitle').textContent=cp[1];const n=countStatus('solid'),pct=Math.round(n/61*100);$('#cpPercent').textContent=pct;$('#cpSummary').textContent=`Covered ${n} of 61 concepts (${pct}%). This checkpoint is a progress snapshot, not an automatic pass/fail gate.`;$('#cpFill').style.width=pct+'%';$('#cpTask').textContent=cp[4];const coveredIds=cp[3].split(' ');$('#cpAhead').textContent=`Milestone reference: ${coveredIds.join(', ')}. ${Math.max(0,61-n)} concepts are not yet solid.`;$('#cpBars').innerHTML=domainInfo.map(d=>{const solid=d.ids.filter(id=>state.status[id]==='solid').length;return `<div class="bar-row"><span>${d.letter} ${d.name}</span><div class="track"><i style="width:${solid/d.ids.length*100}%"></i></div><b>${solid}/${d.ids.length}</b></div>`}).join('');window.scrollTo({top:0,behavior:'smooth'})}
+function backHome(){ $('#checkpointView').classList.remove('active');$('#homeView').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+$('#closeDialog').onclick=closeDialog;$('#closeAndSave').onclick=saveDialog;$('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))closeDialog()});$('#nextConcept').onclick=()=>{if(!selectedId)return;const i=all.findIndex(c=>c.id===selectedId);openConcept(all[(i+1)%all.length].id)};
+$('#backBtn').onclick=backHome;$('#homeLink').onclick=e=>{e.preventDefault();backHome()};$('#themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();document.documentElement.dataset.theme=state.theme;$('#themeBtn').textContent=state.theme==='dark'?'Light theme':'Dark theme'};
+$('#resetBtn').onclick=()=>{if(confirm('Clear all Dockside progress saved on this device?')){state.status={};save();render();backHome()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
+render();$('#themeBtn').textContent=state.theme==='dark'?'Light theme':'Dark theme';
+</script>
+</body></html>
