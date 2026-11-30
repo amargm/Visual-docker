@@ -190,3 +190,16 @@ Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Caps
 - L15 is linked from the curriculum map and Resume
 
 > L15 is an educational browser simulation. It does not run Docker, inspect the host, scan images or enforce kernel controls. The checks are a focused learning baseline, not a production security certification. Validate required capabilities, writable paths, seccomp behavior and runtime policy against the actual workload.
+
+
+## Sprint 15 — Immersive lesson entry (L1 template)
+
+- Added a reusable lesson sequencer for Hook → Reveal → Watch → Predict → Try → Mission → Debrief
+- Added a letter-by-letter ghost terminal with token annotations and scene-linked command execution
+- Added Story / Real scene labels, term tags, metaphor limits, and collapsed Go deeper notes
+- Added three-rung guided practice, performance history, prediction tracking, and a test-out route with missed-concept review
+- Added picture-based debrief recall and saved missed scene cards for later Run-level warm-ups
+- L1 now begins with the “Works on my machine” hook and teaches container, image, terminal, port publishing, detached mode and container naming before the Launch-Day Website mission
+- Added `js/lessons/lesson.schema.json` and `LESSON_AUTHORING.md` for authoring and acceptance criteria
+
+> L1 is the first authored lesson and the reusable template. L2–L29 still need their lesson scripts. The engine and labs remain browser-based simulations, not a real Docker daemon. Live browser visual and keyboard QA is still required before calling every acceptance criterion complete.
