@@ -125,6 +125,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 
 > L10 is an educational browser simulation. It does not mount real host paths or allocate real tmpfs memory. tmpfs data is modeled as temporary and cleared on container stop/restart; actual runtime details depend on Docker and host configuration.
 
+
+## Sprint 10 — Container networking (L11)
+
+- Visual three-service topology: web, api and db attached to a user-defined bridge network
+- Model Docker DNS name resolution for web → api and api → db requests
+- Distinguish internal container-to-container traffic from host access through published ports
+- Simulated `docker network create/ls/inspect/rm`, `docker run`, `docker exec`, `docker port` and `docker ps`
+- Mission checks service reachability by name and host access after publishing `8080:80`
+- State persists locally in the browser; L11 is included in curriculum navigation and Resume
+
+> L11 is a browser simulation, not a Docker daemon or live network. It focuses on user-defined bridge networking and does not cover overlay networks, DNS edge cases, firewall rules or real packet flow. Network removal is blocked while modeled containers remain attached, matching Docker's lifecycle constraint.
+
 ## Remaining curriculum work
 
 Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Capstone lessons are not yet implemented. Their curriculum outlines and checkpoint integrated tasks are visible in the map.
