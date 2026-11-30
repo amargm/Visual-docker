@@ -104,7 +104,7 @@ function normalizeContainer(raw){
   const id=typeof raw.id==='string'?raw.id.trim():'';
   const name=typeof raw.name==='string'?raw.name.trim():'';
   const image=typeof raw.image==='string'?raw.image.trim():'';
-  if(!/^[a-zA-Z0-9]{1,64}$/.test(id)||!/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$/.test(name)||!/^[\\w][\\w./:-]{0,127}$/.test(image))return null;
+  if(!/^[a-zA-Z0-9]{1,64}$/.test(id)||!/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$/.test(name)||!/^[\w][\w./:-]{0,127}$/.test(image))return null;
   if(raw.status!=='running'&&raw.status!=='stopped')return null;
   const ports=[];
   if(Array.isArray(raw.ports))for(const p of raw.ports){
