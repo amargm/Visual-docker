@@ -38,6 +38,7 @@ The repository is configured to publish from the `main` branch root. Every push 
 - `docker stats [CONTAINER] --no-stream` reports deterministic simulated CPU and memory estimates; stopped containers are rejected
 - Container start/restart enforce host-port conflicts; cached images remain after containers are removed
 - Container name lookups prefer exact names; abbreviated IDs must uniquely identify one container, otherwise the simulator reports an ambiguity instead of selecting an arbitrary match
+- Damaged or non-object saved lab data is not overwritten during page startup; the safe empty lab is used until the learner makes a new change
 - Guided missions, hints, command examples, live container inspector and completion checks
 - Direct links from L1–L4 in the curriculum map to the matching lab level
 
