@@ -7,6 +7,20 @@
 :root{color-scheme:dark;--bg:#090d16;--panel:#111b2b;--panel2:#162236;--ink:#edf3fc;--muted:#9aabc2;--dim:#647790;--line:#26364c;--accent:#ff7955;--teal:#4bd4b4;--amber:#f3bd59}
 :root[data-theme=light]{color-scheme:light;--bg:#edf1f6;--panel:#fff;--panel2:#f7f9fc;--ink:#142238;--muted:#53677f;--dim:#788ba2;--line:#dbe3ed;--accent:#d9512d;--teal:#078e75;--amber:#a76b08}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,sans-serif}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}.topin{height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:850;text-decoration:none}.brand span{color:var(--accent)}.actions,.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:750;font-size:11px;text-decoration:none}.btn.primary{background:var(--accent);color:#25120d;border-color:transparent}.btn:hover{border-color:var(--accent)}main{padding:30px 0 60px}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.03;letter-spacing:-.055em;margin:10px 0}.hero p{color:var(--muted);max-width:720px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}.head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.head b{font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:10px}.flow{display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr;gap:8px;align-items:center}.node{min-height:120px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px}.node strong{font-size:12px}.node small{font-size:10px;color:var(--muted)}.glyph{font-size:26px}.arrow{text-align:center;font-size:24px;color:var(--accent)}.node.active{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 18%,transparent)}.machines{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.machine{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:12px}.machine b{font-size:11px}.image-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:7px 9px;margin:8px 5px 0 0;font:10px ui-monospace,monospace}.image-chip:before{content:'▧';color:var(--teal)}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}.terminal{background:#060a11;border:1px solid #26364c;border-radius:13px;overflow:hidden;color:#dbe8f7}.termhead{padding:9px 12px;background:#111b2b;color:#9aabc2;display:flex;justify-content:space-between;font-size:10px}.output{height:210px;overflow:auto;padding:12px;font:11px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.line{margin-bottom:4px}.cmd{color:#ffb18c}.good{color:#73e0c4}.bad{color:#ff8f8f}.prompt{display:flex;gap:8px;padding:10px;border-top:1px solid #26364c}.prompt input{flex:1;min-width:0;background:transparent;border:0;color:#fff;outline:0;font:12px ui-monospace,monospace}.prompt button{background:#ff7955;color:#25120d;border:0;border-radius:8px;padding:7px 12px;font-weight:800}.hint,.note{font-size:10px;color:var(--dim)}.note{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.task{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}.task b{font-size:12px}.task p{font-size:11px;color:var(--muted);margin:5px 0 0}.list{display:grid;gap:8px}.entry{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px;font:10px ui-monospace,monospace;overflow-wrap:anywhere}.entry small{display:block;color:var(--dim);font:10px system-ui;margin-top:3px}.steps{display:grid;gap:8px}.step{display:flex;gap:9px;align-items:start;font-size:11px;color:var(--muted)}.dot{width:18px;height:18px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;font-size:10px}.step.done{color:var(--teal)}.step.done .dot{background:var(--teal);color:#05251e;border-color:var(--teal)}@media(max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);line-height:18px}.node{min-height:75px}.grid,.machines{grid-template-columns:1fr}}@media(max-width:430px){.wrap{width:calc(100% - 22px)}.panel{padding:13px}.topin{height:56px}.actions .btn{padding:8px 10px}}
+
+/* Dockside desktop learning workspace: keep the live visual beside the working controls. */
+.desktop-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:16px;align-items:start;margin-top:14px}
+.workspace-visual,.workspace-tools{min-width:0}
+.workspace-visual{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.workspace-visual>.panel,.workspace-visual>section{margin-top:0;margin-bottom:0}
+.workspace-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.workspace-tools>.panel,.workspace-tools>section,.workspace-tools>aside{margin-top:0;margin-bottom:0}
+.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.desktop-split-layout{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);align-items:start}
+.desktop-split-layout>section:first-child{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:1080px){.desktop-workspace{grid-template-columns:minmax(0,1fr)}.workspace-visual,.desktop-split-layout>section:first-child{position:static;max-height:none;overflow:visible}.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.desktop-workspace{gap:10px;margin-top:10px}}
+
 </style></head>
 <body><header class="top"><div class="wrap topin"><a class="brand" href="index.html">◆ Dock<span>side</span> <small style="font-size:9px;color:var(--dim)">/ REGISTRY LAB · L7</small></a><div class="actions"><button class="btn" id="theme">Light theme</button><a class="btn" href="index.html">← Landscape</a></div></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">Interactive connect lab · L7</div><h1>Build once. <span style="color:var(--accent)">Share anywhere.</span></h1><p>An image on your machine is not automatically available on another machine. Give it a registry-qualified name, push it to a registry, then pull it where it is needed.</p></section>
@@ -35,4 +49,32 @@ default:throw Error('Supported: docker images, tag, login, push, pull, logout.')
 state.history.push({cmd:raw,ok:true});save();render()}catch(e){out('Error: '+e.message,'bad');state.history.push({cmd:raw,ok:false});save()}}
 $('#form').onsubmit=e=>{e.preventDefault();const v=$('#command').value;$('#command').value='';command(v)};document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));$('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();render()};
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'&&!Array.isArray(saved))state={...state,...saved}}catch(e){}render();
-</script></body></html>
+</script>
+<script>
+(function(){
+ const main=document.querySelector('main.wrap,main');
+ if(!main)return;
+ const layout=main.querySelector(':scope > .layout');
+ if(layout){layout.classList.add('desktop-split-layout');return;}
+ if(main.querySelector(':scope > .desktop-workspace'))return;
+ const hero=main.querySelector(':scope > .hero');
+ const candidates=Array.from(main.children).filter(el=>el!==hero&&!el.classList.contains('warm-card'));
+ if(!candidates.length)return;
+ let visual=candidates.find(el=>el.matches('.scene-panel,.visual'));
+ if(!visual)visual=candidates.find(el=>el.querySelector('.diagram,.flow,.world,.modes,.scene-stage'));
+ if(!visual)visual=candidates.find(el=>el.matches('.panel,section,aside'));
+ if(!visual)return;
+ const workspace=document.createElement('div');
+ workspace.className='desktop-workspace';
+ const visualCol=document.createElement('div');
+ visualCol.className='workspace-visual';
+ const toolsCol=document.createElement('div');
+ toolsCol.className='workspace-tools';
+ main.insertBefore(workspace,hero?hero.nextSibling:candidates[0]);
+ workspace.append(visualCol,toolsCol);
+ visualCol.appendChild(visual);
+ candidates.filter(el=>el!==visual).forEach(el=>toolsCol.appendChild(el));
+})();
+</script>
+
+</body></html>
