@@ -8,7 +8,7 @@ Open the GitHub Pages home page and choose **Start learning**. This opens L1, Fi
 
 ## Run locally
 
-Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`.
+Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, and the multi-stage build lab is `multistage.html`.
 
 ## GitHub Pages
 
@@ -88,6 +88,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 - State persists locally in the browser; no external registry or credentials are used
 
 > L7 is a local educational simulation. It does not contact Docker Hub or any real registry, authenticate a real account, upload image layers, or create a real image. The training login uses no password.
+
+
+## Sprint 7 — Multi-stage builds (L8)
+
+- Separate interactive lab comparing a single-stage image with a multi-stage Dockerfile
+- Stage names and `COPY --from=STAGE` artifact transfer
+- Stage-by-stage analysis showing intermediate build work versus the final runtime stage
+- Illustrative final-image size comparison and estimated build-only content excluded
+- Simulated `docker build`, `docker images` and `docker history`
+- Resume and curriculum level links include L8; lab state persists locally
+
+> L8 is a focused educational model, not a Docker builder. Image sizes are illustrative estimates; no npm command runs and no real image is created. Real image size depends on base images, installed packages, copied artifacts and build choices.
 
 ## Remaining curriculum work
 
