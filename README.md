@@ -4,11 +4,11 @@ A mobile-first, static learning map and browser-based practice lab for the Docke
 
 ## Start here
 
-Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L7). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
+Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L9). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
 
 ## Run locally
 
-Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, and the multi-stage build lab is `multistage.html`.
+Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, the multi-stage build lab is `multistage.html`, and the persistent-data lab is `storage.html`.
 
 ## GitHub Pages
 
@@ -100,6 +100,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 - Resume and curriculum level links include L8; lab state persists locally
 
 > L8 is a focused educational model, not a Docker builder. Image sizes are illustrative estimates; no npm command runs and no real image is created. Real image size depends on base images, installed packages, copied artifacts and build choices.
+
+
+## Sprint 8 — Persistent data (L9)
+
+- Separate interactive storage lab contrasting a container's writable layer with an independently managed named volume
+- Create, mount, inspect, list and remove the modeled `app-data` volume
+- Write a file into the mounted volume, remove the container, create a replacement and read the same file
+- Compare named-volume lifecycle with container lifecycle; explain bind mounts and anonymous-volume removal behavior
+- Simulated `docker volume`, `docker run`, `docker exec`, `docker rm` and `docker ps`
+- Storage state persists locally in the browser; L9 is included in curriculum navigation and Resume
+
+> L9 is a local educational simulation. It does not create host files, invoke Docker, or persist data outside this browser's local storage. The mission focuses on named volumes; bind mounts are introduced for comparison.
 
 ## Remaining curriculum work
 
