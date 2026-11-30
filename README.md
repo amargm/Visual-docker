@@ -26,7 +26,7 @@ The repository is configured to publish from the `main` branch root. Every push 
 ## Sprint 2 — Docker Run (L1–L4)
 
 - Browser-based simulated Docker CLI with a stateful container world
-- L1: `docker run`, detached mode, names and `docker ps`
+- L1: `docker run`, detached mode, names, port/env/memory options and restart policies (including `--restart=POLICY`), plus `docker ps`
 - L2: logs, exec, stop, start and container lifecycle
 - L3: port publishing and environment variables
 - L4: memory limits, inspect/stats and container isolation concepts
