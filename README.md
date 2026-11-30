@@ -137,6 +137,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 
 > L11 is a browser simulation, not a Docker daemon or live network. It focuses on user-defined bridge networking and does not cover overlay networks, DNS edge cases, firewall rules or real packet flow. Network removal is blocked while modeled containers remain attached, matching Docker's lifecycle constraint.
 
+
+## Sprint 11 — Other network modes (L12)
+
+- Interactive visual comparison of bridge, host, none and overlay network modes
+- Inspect how host namespace sharing differs from bridge isolation and loopback-only networking
+- Model multi-host overlay networking and its Swarm context
+- Simulated `docker run --network`, `docker network create --driver overlay`, `docker network ls/inspect` and `docker inspect`
+- Mission records observations for all four modes; L12 is included in curriculum navigation and Resume
+- State persists locally in the browser
+
+> L12 is an educational simulation, not a Docker daemon. Host-mode support varies by platform (Linux Engine is the baseline; Docker Desktop behavior depends on version). Overlay networking is modeled for a Swarm context and does not create real multi-host connectivity.
+
 ## Remaining curriculum work
 
 Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Capstone lessons are not yet implemented. Their curriculum outlines and checkpoint integrated tasks are visible in the map.
