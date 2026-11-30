@@ -31,6 +31,7 @@ The repository is configured to publish from the `main` branch root. Every push 
 - L3: port publishing and environment variables
 - L4: memory limits, inspect/stats and container isolation concepts
 - Image lifecycle: simulated `docker pull`, `docker images`, `docker image inspect` and `docker rmi`
+- `docker ps` supports `-a`, quiet IDs (`-q`), full IDs (`--no-trunc`) and `status`, `name` and `ancestor` filters
 - Container start/restart enforce host-port conflicts; cached images remain after containers are removed
 - Guided missions, hints, command examples, live container inspector and completion checks
 - Direct links from L1–L4 in the curriculum map to the matching lab level
