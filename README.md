@@ -35,7 +35,7 @@ The repository is configured to publish from the `main` branch root. Every push 
 - Guided missions, hints, command examples, live container inspector and completion checks
 - Direct links from L1–L4 in the curriculum map to the matching lab level
 
- > The lab is an educational simulator, not a Docker daemon. Image pulls and container operations are simulated locally; it does not contact registries, create real containers, or consume host resources.
+> The lab is an educational simulator, not a Docker daemon. Image pulls and container operations are simulated locally; it does not contact registries, create real containers, or consume host resources.
 
 ## Sprint 3 — Learning entry, spaced review and checkpoints
 
