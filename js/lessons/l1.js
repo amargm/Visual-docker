@@ -25,7 +25,8 @@ global.DOCKSIDE_L1_LESSON={
  {type:'scene-pick',prompt:'Which scene shows an image?',correct:'image',options:[{value:'container',icon:'📦',label:'A running crate'},{value:'image',icon:'📘',label:'A reusable blueprint'}]},
  {type:'scene-pick',prompt:'Which scene lets customers reach the app?',correct:'published',options:[{value:'closed',icon:'🚪',label:'A closed door'},{value:'published',icon:'🚪',label:'An open published door'}]}
  ],
- concepts:['container','image','docker-run','port-publishing'],conceptMap:{container:'A4',image:'A4',terminal:'A3','docker-run':'B1','port-publishing':'E1'}
- }
+ concepts:['container','image','docker-run','port-publishing']
+ },
+ conceptMap:{container:'A4',image:'A4',terminal:'A3','docker-run':'B1','port-publishing':'E1'}
 };
 })(window);
