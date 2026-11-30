@@ -24,7 +24,7 @@ function start(config){
  if(workspace)workspace.style.display='none';
  let phase=Number(config.initialPhase)||0,revealIndex=0,tryIndex=0,predictIndex=0,selected=null,realView=false,watchDone=false,tryInput='';
  const saved=read(),progress=saved[config.id]||{rungs:{},predictions:{},history:[]};
- tryIndex=Math.min(2,Math.max(0,Number(progress.rungProgress)||0));
+ tryIndex=Math.min(2,Math.max(0,Number(progress.rungProgress)||0));predictIndex=tryIndex>=2?1:0;
  const reveal=config.lesson.reveal;
  function currentItem(){const name=ORDER[phase];if(name==='reveal')return reveal[revealIndex];if(name==='watch')return config.lesson.watch[0];if(name==='predict')return config.lesson.predict[predictIndex];if(name==='try')return config.lesson.try[tryIndex];return config.lesson[name]}
  function persist(){saved[config.id]=progress;write(saved)}
