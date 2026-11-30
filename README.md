@@ -53,7 +53,19 @@ The repository is configured to publish from the `main` branch root. Every push 
 - Correct recall removes a missed card; incorrect recall keeps it in the queue for the next level
 - Seven checkpoint knowledge checks with immediate explanations and saved best scores
 
-## Sprint 4 — Docker image building (L5)\n\n- Separate interactive Build Lab so the existing L1–L4 Run Lab remains stable\n- Visual build pipeline: build context → Dockerfile → ordered image layers → image tag\n- Editable Dockerfile with modeled `FROM`, `WORKDIR`, `COPY`, `EXPOSE` and `CMD` instructions\n- Build-context file availability and `COPY` source validation\n- Simulated `docker build -t`, `docker images` and `docker history` workflow\n- Layer cache reuse across repeated builds; changing an earlier instruction invalidates dependent later layers\n- Build progress and cache state persist locally; no real image or registry operation occurs\n\n> L5 is a browser-based educational model. It does not run BuildKit, create an OCI image, or contact Docker Hub.\n\n## Sprint 5 — Fast, clean builds (L6)
+## Sprint 4 — Docker image building (L5)
+
+- Separate interactive Build Lab so the existing L1–L4 Run Lab remains stable
+- Visual build pipeline: build context → Dockerfile → ordered image layers → image tag
+- Editable Dockerfile with modeled `FROM`, `WORKDIR`, `COPY`, `EXPOSE` and `CMD` instructions
+- Build-context file availability and `COPY` source validation
+- Simulated `docker build -t`, `docker images` and `docker history` workflow
+- Layer cache reuse across repeated builds; changing an earlier instruction invalidates dependent later layers
+- Build progress and cache state persist locally; no real image or registry operation occurs
+
+> L5 is a browser-based educational model. It does not run BuildKit, create an OCI image, or contact Docker Hub.
+
+## Sprint 5 — Fast, clean builds (L6)
 
 - Separate L6 build-cache lab, preserving the L5 Dockerfile/image introduction
 - Compare stable-first Dockerfile ordering with source-first ordering
