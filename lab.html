@@ -106,7 +106,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .good,.bad,.cmd{color:inherit;font-weight:600}
 .warm-card{font-size:14px}.warm-card .eyebrow{font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
 @keyframes containerPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-.container-box{animation:containerPop .22s ease-out both}
+.container-box.pop-in{animation:containerPop .22s ease-out both}
 .map-name{font:650 17px ui-sans-serif,system-ui;fill:var(--ink)}.map-image{font:14px ui-monospace,monospace;fill:var(--muted)}.map-status{font:14px ui-sans-serif,system-ui;fill:var(--muted)}
 :root[data-theme=light] .workspace-visual>.panel .terminal{background:#101722;border-color:#435064}
 :root[data-theme=light] .output{color:#f0f4f8}
@@ -403,7 +403,8 @@ if(sub==='inspect'){
 
 }catch(err){out(err.message||'Command failed.','bad')}}
 
-/* ---------------- live isometric host scene ---------------- */
+/* ---------------- live container map ---------------- */
+let renderedContainerIds=new Set();
 const SCENE_SLOTS=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]];
 const SCENE_ORIGIN={x:210,y:138},SCENE_TILE=38;
 const scenePoint=(x,y,z=0)=>[SCENE_ORIGIN.x+(x-y)*SCENE_TILE,SCENE_ORIGIN.y+(x+y)*(SCENE_TILE/2)-z];
@@ -420,19 +421,20 @@ function sceneCube(x,y,h,stopped){
 function renderScene(){
  const list=state.containers;
  const svg=$('#scene'),group=$('#sceneG'),empty=$('#sceneEmpty');
- if(!list.length){if(svg)svg.hidden=true;if(empty)empty.hidden=false;if(group)group.innerHTML='';return}
+ if(!list.length){renderedContainerIds=new Set();if(svg)svg.hidden=true;if(empty)empty.hidden=false;if(group)group.innerHTML='';return}
  if(svg)svg.hidden=false;if(empty)empty.hidden=true;
  const cols=Math.min(3,Math.max(1,list.length)),boxW=210,boxH=92,gapX=18,gapY=16,rows=Math.ceil(list.length/cols);
  const totalW=cols*boxW+(cols-1)*gapX,offsetX=(720-totalW)/2,top=26,totalH=top*2+rows*boxH+(rows-1)*gapY,output=[];
  list.forEach((c,i)=>{
-  const col=i%cols,row=Math.floor(i/cols),x=offsetX+col*(boxW+gapX),y=top+row*(boxH+gapY),stopped=c.status==='stopped';
-  output.push('<g class="container-box '+(stopped?'stopped':'running')+'"><rect x="'+x+'" y="'+y+'" width="'+boxW+'" height="'+boxH+'" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>');
+  const col=i%cols,row=Math.floor(i/cols),x=offsetX+col*(boxW+gapX),y=top+row*(boxH+gapY),stopped=c.status==='stopped',isNew=!renderedContainerIds.has(c.id);
+  output.push('<g class="container-box '+(stopped?'stopped':'running')+(isNew?' pop-in':'')+'"><rect x="'+x+'" y="'+y+'" width="'+boxW+'" height="'+boxH+'" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>');
   output.push('<circle cx="'+(x+18)+'" cy="'+(y+22)+'" r="5" fill="var(--muted)"/>');
   output.push('<text x="'+(x+32)+'" y="'+(y+28)+'" class="map-name">'+escapeHtml(c.name)+'</text>');
   output.push('<text x="'+(x+18)+'" y="'+(y+57)+'" class="map-image">'+escapeHtml(c.image)+'</text>');
   output.push('<text x="'+(x+18)+'" y="'+(y+78)+'" class="map-status">'+(stopped?'Stopped':'Running')+'</text></g>');
  });
  if(group)group.innerHTML=output.join('');
+ renderedContainerIds=new Set(list.map(c=>c.id));
  if(svg)svg.setAttribute('viewBox','0 0 720 '+Math.max(180,totalH));
 }
 
