@@ -59,8 +59,8 @@ function parseAndBuild(tag='dockside-site:v1'){
   if(op==='EXPOSE'){if(!/^\d+(\/tcp|\/udp)?$/.test(arg))throw Error('EXPOSE expects a container port, such as 80.');expose=true}
   if(op==='CMD'){if(!arg.startsWith('[')&&!arg.startsWith('/'))throw Error('CMD must use JSON-array or shell form.');cmd=true}
   const input=op==='COPY'?arg+'|'+(arg.includes('site.css')?$('#siteCss').checked?'site-css-v1':'missing':'index-html-v1'):arg;
-  const key=op+'|'+input;
-  const hit=!!state.cache[key];layers.push({instruction:line,detail:op==='COPY'?'Context input: '+arg:arg,hit,key});seen.add(key);
+  const key=previous+'>'+op+'|'+input;
+  const hit=!!state.cache[key];layers.push({instruction:line,detail:op==='COPY'?'Context input: '+arg:arg,hit,key});previous=key;
  }
  if(!from)throw Error('Missing FROM instruction.');
  state.lastLayers=layers.map(l=>({instruction:l.instruction,detail:l.detail,hit:l.hit}));
