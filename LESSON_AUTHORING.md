@@ -43,3 +43,14 @@ Each reveal must include `id`, `sceneStep`, `caption`, `termTag`, `metaphorBreak
 ## Current implementation boundary
 
 L1 is the first implementation/template. The engine, ghost terminal, view toggle and schema are reusable, but the remaining L2–L29 lesson scripts still need to be authored and connected. Existing labs remain browser simulations; they do not start a real Docker daemon.
+
+
+## Three-pane learning workspace
+
+Do not merge the explanation, command execution and instructions into one panel. Every lesson uses three persistent areas:
+
+- **Docker canvas:** the same evolving scene for Hook, Reveal, Watch, Predict and Try.
+- **Terminal:** the actual simulator terminal. Ghost typing is shown in this pane; Try commands must be entered and executed here so the canvas reflects the result.
+- **Lab context:** concise explanation, current goal, term tags, metaphor boundary, Go deeper, choices, hints and phase controls.
+
+Desktop uses three side-by-side panes. Tablet may use a two-column arrangement. Mobile stacks canvas, terminal and context in that order. The stage-end mission/project is a separate workspace and may use a different layout. Restore the normal lab/project workspace when the learner enters the mission; do not keep the three-pane learning chrome around it.
