@@ -128,10 +128,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 
 #scene[hidden]{display:none!important}
 .workspace-visual .panelbody>.row{display:none!important}
+
+.topin{grid-template-columns:auto 1fr auto auto}
+.more-menu{position:relative}
+.more-menu>summary{list-style:none;cursor:pointer;user-select:none;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:700;border-radius:9px;padding:9px 13px;font-size:14px}
+.more-menu>summary::-webkit-details-marker{display:none}
+.more-pop{position:absolute;right:0;top:calc(100% + 10px);z-index:20;width:250px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:grid;gap:4px}
+.more-pop button,.more-pop a{display:block;width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
+.more-pop button:hover,.more-pop a:hover{background:var(--panel2)}
+.more-pop p{margin:7px 8px 4px;padding-top:9px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--muted)}
+@media(max-width:819px){.topin{grid-template-columns:1fr auto auto}.more-pop{right:0}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="brand" href="index.html">◆ Dock<span>side</span></a><nav class="levels" id="levelNav" aria-label="Levels"></nav><button class="btn" id="theme" type="button">Light theme</button></div></header>
+<header class="top"><div class="topin"><a class="brand" href="index.html">◆ Dock<span>side</span></a><nav class="levels" id="levelNav" aria-label="Levels"></nav><details class="more-menu" id="moreMenu"><summary class="btn">More</summary><div class="more-pop"><button id="moreGuided" type="button">Guided walkthrough · Level 1</button><button id="moreClear" type="button">Clear terminal</button><button id="moreExample" type="button">Insert example command</button><a href="index.html">Return to landscape</a><p>This is a safe Docker simulator. It changes only this browser’s saved lab state.</p></div></details><button class="btn" id="theme" type="button">Light theme</button></div></header>
 <main class="lab-main">
 <section class="hero"><div><div class="eyebrow">Interactive command lab · L1–L4</div><h1>Run it. Break it. Understand it.</h1><p>Practice Docker commands against a browser-based model. Commands change a simulated container world, so you can safely experiment and inspect the result.</p></div></section>
 
@@ -496,4 +506,18 @@ out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated
 <script src="js/engine/lesson-runner.js"></script>
 
 
+<script>
+(function(){
+ const menu=document.querySelector('#moreMenu');
+ const close=()=>{if(menu)menu.open=false};
+ document.querySelector('#moreGuided')?.addEventListener('click',()=>{
+  close();
+  if(current===1&&window.DocksideLessonRunner&&window.DOCKSIDE_L1_LESSON)window.DocksideLessonRunner.start(window.DOCKSIDE_L1_LESSON);
+  else {const box=document.querySelector('#hintText');if(box)box.textContent='The guided walkthrough is currently available for Level 1.';}
+ });
+ document.querySelector('#moreClear')?.addEventListener('click',()=>{close();document.querySelector('#clear')?.click()});
+ document.querySelector('#moreExample')?.addEventListener('click',()=>{close();document.querySelector('#example')?.click();document.querySelector('#command')?.focus()});
+ document.addEventListener('click',e=>{if(menu&&menu.open&&!menu.contains(e.target))menu.open=false});
+})();
+</script>
 </body></html>
