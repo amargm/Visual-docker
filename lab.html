@@ -74,7 +74,7 @@
 </section>
 
 <div class="grid">
-<section class="panel"><div class="panelhead"><b>Terminal · simulated Docker CLI</b><span class="kbd">Enter ↵</span></div><div class="panelbody"><div class="terminal"><div class="termhead"><span>dockside@lab:~</span><span>docker · sandbox</span></div><div class="output" id="output" role="log" aria-live="polite"></div><form class="prompt" id="commandForm"><span>$</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Docker command" placeholder="docker run -d --name web nginx"><button>Run</button></form></div><div class="hint">Try <span class="kbd">docker help</span>, <span class="kbd">docker ps -a</span>, or use the task example.</div><div class="row" style="margin-top:12px"><button class="btn" id="clear" type="button">Clear terminal</button><button class="btn" id="reset" type="button">Reset lab world</button><button class="btn" id="example" type="button">Insert example</button></div><div class="notice">Educational simulator only — not a real Docker daemon. It does not pull images, create host containers or consume host resources. Lab state is saved in this browser.</div></div></section>
+<section class="panel"><div class="panelhead"><b>Terminal · simulated Docker CLI</b><span class="kbd">Enter ↵</span></div><div class="panelbody"><div class="terminal"><div class="termhead"><span>dockside@lab:~</span><span>docker · sandbox</span></div><div class="output" id="output" role="log" aria-live="polite"></div><form class="prompt" id="commandForm"><span>$</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Docker command" placeholder="docker run -d --name web nginx"><button>Run</button></form></div><div class="hint">Try <span class="kbd">docker help</span>, <span class="kbd">docker ps -a</span>, or use the task example.</div><div class="row" style="margin-top:12px"><button class="btn" id="clear" type="button">Clear terminal</button><button class="btn" id="reset" type="button">Reset lab world</button><button class="btn" id="example" type="button">Insert example</button></div><div class="notice">Educational simulator only — not a real Docker daemon. It does not pull images, create host containers or consume host resources. Lab state is saved in this browser.<div id="persistenceStatus" role="status" aria-live="polite" style="margin-top:6px"></div></div></div></section>
 <aside class="panel"><div class="panelhead"><b id="taskLabel">Level 1 · First container</b><span id="taskCount" style="font-size:10px;color:var(--muted)">0 / 3</span></div><div class="panelbody task"><div class="eyebrow" id="taskPart">RUN · LEVEL 1</div><h2 id="taskTitle">See something run.</h2><p id="taskWhy"></p><div class="taskbox"><b>Your mission</b><p id="mission"></p></div><div class="taskbox" id="conceptNote"><b>What to notice</b><p></p></div><div class="checklist" id="checklist"></div><div class="row"><button class="btn" id="hint" type="button">Show a hint</button><button class="btn primary" id="nextTask" type="button">Next level →</button></div><div id="hintText" class="hint" aria-live="polite"></div><div class="inspector"><div class="metric"><small>Containers in this lab</small><b id="containerCount">0</b></div><div class="containers" id="containerList"><span class="hint">No containers yet.</span></div></div></div></aside>
 </div>
 </main>
@@ -96,15 +96,79 @@ E1:{q:'What does -p 8080:80 mean?',o:['Host port 8080 forwards to container port
 B5:{q:'What does --memory 128m configure?',o:['A 128 MB disk volume.','A 128 MB memory limit.','A 128 MB image size.'],a:1,e:'It configures a memory limit; it does not set image size or disk capacity.'}
 };
 const $=s=>document.querySelector(s);
-function blankState(){return {current:1,containers:[],nextId:1,evidence:{},warmSeen:[],theme:'dark'}}
-function loadState(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(!s||typeof s!=='object')return blankState();return {...blankState(),...s,containers:Array.isArray(s.containers)?s.containers:[],evidence:s.evidence||{},warmSeen:Array.isArray(s.warmSeen)?s.warmSeen:[]}}catch(e){return blankState()}}
+function blankState(){return {schemaVersion:2,current:1,containers:[],nextId:1,evidence:{},warmSeen:[],theme:'dark'}}
+let storageWarning='';
+function isPlainObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value)&&(Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null)}
+function normalizeContainer(raw){
+  if(!isPlainObject(raw))return null;
+  const id=typeof raw.id==='string'?raw.id.trim():'';
+  const name=typeof raw.name==='string'?raw.name.trim():'';
+  const image=typeof raw.image==='string'?raw.image.trim():'';
+  if(!/^[a-zA-Z0-9]{1,64}$/.test(id)||!/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$/.test(name)||!/^[\\w][\\w./:-]{0,127}$/.test(image))return null;
+  if(raw.status!=='running'&&raw.status!=='stopped')return null;
+  const ports=[];
+  if(Array.isArray(raw.ports))for(const p of raw.ports){
+    if(!isPlainObject(p))continue;
+    const host=Number(p.host),container=Number(p.container);
+    if(!Number.isInteger(host)||host<1||host>65535||!Number.isInteger(container)||container<1||container>65535)continue;
+    ports.push({host,container,display:host+':'+container});
+  }
+  const env={};
+  if(isPlainObject(raw.env))for(const [k,v] of Object.entries(raw.env)){
+    if(/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)&&typeof v==='string')env[k]=v.slice(0,4096);
+  }
+  const memory=typeof raw.memory==='string'&&parseMemory(raw.memory)?raw.memory:'';
+  const memoryBytes=memory?parseMemory(memory):(Number.isSafeInteger(raw.memoryBytes)&&raw.memoryBytes>0?raw.memoryBytes:0);
+  const restart=['no','always','unless-stopped','on-failure'].includes(raw.restart)?raw.restart:'no';
+  const logs=Array.isArray(raw.logs)?raw.logs.filter(x=>typeof x==='string').slice(-200).map(x=>x.slice(0,4000)):[];
+  const created=typeof raw.created==='string'&&!Number.isNaN(Date.parse(raw.created))?raw.created:new Date(0).toISOString();
+  return {id,name,image,status:raw.status,detached:raw.detached===true,ports,env,memory,memoryBytes,restart,logs,created};
+}
+function normalizeState(raw){
+  const base=blankState();
+  if(!isPlainObject(raw))return base;
+  const seenIds=new Set(),seenNames=new Set();
+  const containers=[];
+  if(Array.isArray(raw.containers))for(const item of raw.containers.slice(0,1000)){
+    const c=normalizeContainer(item);
+    if(!c||seenIds.has(c.id)||seenNames.has(c.name))continue;
+    seenIds.add(c.id);seenNames.add(c.name);containers.push(c);
+  }
+  const evidence={};
+  if(isPlainObject(raw.evidence))for(const [k,v] of Object.entries(raw.evidence)){
+    if(k.length<=80&&(typeof v==='boolean'||typeof v==='string'||typeof v==='number'))evidence[k]=v;
+  }
+  const warmSeen=Array.isArray(raw.warmSeen)?[...new Set(raw.warmSeen.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=4))]:[];
+  const current=Number(raw.current);
+  const maxId=containers.reduce((max,c)=>Math.max(max,Number(c.id.slice(0,3))||0),0);
+  const requestedNext=Number(raw.nextId);
+  return {schemaVersion:2,current:Number.isInteger(current)&&current>=1&&current<=4?current:1,containers,nextId:Math.max(maxId+1,Number.isSafeInteger(requestedNext)&&requestedNext>0?requestedNext:1),evidence,warmSeen,theme:raw.theme==='light'?'light':'dark'};
+}
+function loadState(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(!saved)return blankState();
+    const parsed=JSON.parse(saved);
+    if(!isPlainObject(parsed)){storageWarning='Saved lab data was not a valid object. A safe empty lab was loaded; the original browser value was left untouched.';return blankState()}
+    const normalized=normalizeState(parsed);
+    if(JSON.stringify(parsed)!==JSON.stringify(normalized))storageWarning='Some invalid or outdated saved lab fields were safely repaired. Valid containers and progress were retained.';
+    return normalized;
+  }catch(e){storageWarning='Saved lab data could not be read. Your browser storage may be unavailable or the saved data may be damaged.';return blankState()}
+}
 let state=loadState();
 const requested=Number(new URLSearchParams(location.search).get('level'));
 if(requested>=1&&requested<=4)state.current=requested;
 let current=Math.min(4,Math.max(1,Number(state.current)||1));
 let warmIndex=0,warmCards=[],warmCorrect=0;
-function persist(){state.current=current;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){out('Could not save lab state. Browser storage may be full or disabled.','bad')}try{const c=JSON.parse(localStorage.getItem(COURSE_KEY)||'{}');c.currentLevel=current;localStorage.setItem(COURSE_KEY,JSON.stringify(c))}catch(e){}}
-function out(message,cls=''){const el=document.createElement('div');el.className='line '+cls;el.textContent=String(message);$('#output').append(el);$('#output').scrollTop=$('#output').scrollHeight}
+function setStorageStatus(message,isError=false){const el=$('#persistenceStatus');if(!el)return;el.textContent=message;el.style.color=isError?'var(--accent)':'var(--muted)'}
+function persist(){
+  state.current=current;state.schemaVersion=2;
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));if(storageWarning){setStorageStatus(storageWarning,true)}else setStorageStatus('Progress saved in this browser.')}
+  catch(e){storageWarning='Could not save lab state. Browser storage may be full, disabled, or unavailable.';setStorageStatus(storageWarning,true)}
+  try{const c=JSON.parse(localStorage.getItem(COURSE_KEY)||'{}');const course=isPlainObject(c)?c:{};course.currentLevel=current;localStorage.setItem(COURSE_KEY,JSON.stringify(course))}
+  catch(e){setStorageStatus(storageWarning||'Lab progress is saved, but course-level sync is unavailable.',true)}
+}
+function out(message,cls=''){const target=$('#output');if(!target)return;const el=document.createElement('div');el.className='line '+cls;el.textContent=String(message);target.append(el);target.scrollTop=target.scrollHeight}
 function promptLine(cmd){out('$ '+cmd,'cmd')}
 function tokenize(input){const result=[];let token='',quote=null,escape=false,started=false;for(const ch of input){if(escape){token+=ch;escape=false;started=true;continue}if(ch==='\\'&&quote){escape=true;continue}if(quote){if(ch===quote)quote=null;else token+=ch;started=true;continue}if(ch==='"'||ch==="'"){quote=ch;started=true;continue}if(/\s/.test(ch)){if(started){result.push(token);token='';started=false}continue}token+=ch;started=true}if(quote)throw new Error('Unclosed quote. Close the quoted value and try again.');if(started)result.push(token);return result}
 function byName(name){if(!name)return null;return state.containers.find(c=>c.name===name||c.id.startsWith(name))||null}
@@ -211,6 +275,7 @@ $('#hint').onclick=()=>$('#hintText').textContent=lessons[current-1].hint;
 $('#nextTask').onclick=()=>{if(!checks().every(Boolean)){$('#hintText').textContent='Complete every mission check before moving on.';return}if(current<4){current++;persist();renderLesson();maybeWarmup()}else out('All four Run levels are complete. Return to the landscape to review your progress.','good')};
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';persist()};
 document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';
+if(storageWarning)setStorageStatus(storageWarning,true);else setStorageStatus('Progress saved in this browser.');
 out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated CLI. Type "docker help" to see modeled commands.','muted');renderWorld();renderLesson();maybeWarmup();
 </script>
 </body></html>
