@@ -165,6 +165,7 @@ The repository is configured to publish from the `main` branch root. Every push 
 
 ## Sprint 13 — Order and configuration (L14)
 
+- New interactive lab: `order-config.html`
 - Added an interactive startup-race simulation comparing short-form `depends_on`, long-form `condition: service_healthy`, and application retry behavior
 - Visualizes database process startup, healthcheck success, API waiting, connection failure and recovery
 - Editable Compose dependency example with a focused validator for the healthcheck and healthy condition
