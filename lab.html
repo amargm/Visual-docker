@@ -387,7 +387,7 @@ $('#nextTask').onclick=()=>{if(!checks().every(Boolean)){$('#hintText').textCont
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';persist()};
 document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';
 if(storageWarning)setStorageStatus(storageWarning,true);else if(recoveryNotice)setStorageStatus(recoveryNotice,true);else setStorageStatus('Progress saved in this browser.');
-out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated CLI. Type "docker help" to see modeled commands.','muted');renderWorld();renderLesson();maybeWarmup();initializing=false;
+out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated CLI. Type "docker help" to see modeled commands.','muted');renderWorld();renderLesson();maybeWarmup();initializing=false;window.renderWorld=renderWorld;window.checks=checks;
 </script>
 
 <script>
