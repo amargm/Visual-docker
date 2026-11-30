@@ -417,4 +417,16 @@ out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated
 })();
 </script>
 
+<script src="js/engine/ghost-terminal.js"></script>
+<script src="js/engine/view-toggle.js"></script>
+<script src="js/lessons/l1.js"></script>
+<script src="js/engine/lesson-runner.js"></script>
+<script>
+(function(){
+  if(window.DocksideLessonRunner && window.DOCKSIDE_L1_LESSON && current===1){
+    window.DocksideLessonRunner.start(window.DOCKSIDE_L1_LESSON);
+  }
+})();
+</script>
+
 </body></html>
