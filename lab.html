@@ -38,6 +38,20 @@
 @media(max-width:800px){.scene-stage{padding:8px 8px 12px}#scene{max-height:350px}}
 @media(prefers-reduced-motion:reduce){.drop,.bob,.flow{animation:none!important}}
 
+
+/* Dockside desktop learning workspace: keep the live visual beside the working controls. */
+.desktop-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:16px;align-items:start;margin-top:14px}
+.workspace-visual,.workspace-tools{min-width:0}
+.workspace-visual{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.workspace-visual>.panel,.workspace-visual>section{margin-top:0;margin-bottom:0}
+.workspace-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.workspace-tools>.panel,.workspace-tools>section,.workspace-tools>aside{margin-top:0;margin-bottom:0}
+.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.desktop-split-layout{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);align-items:start}
+.desktop-split-layout>section:first-child{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:1080px){.desktop-workspace{grid-template-columns:minmax(0,1fr)}.workspace-visual,.desktop-split-layout>section:first-child{position:static;max-height:none;overflow:visible}.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.desktop-workspace{gap:10px;margin-top:10px}}
+
 </style>
 </head>
 <body>
@@ -375,4 +389,32 @@ document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state
 if(storageWarning)setStorageStatus(storageWarning,true);else if(recoveryNotice)setStorageStatus(recoveryNotice,true);else setStorageStatus('Progress saved in this browser.');
 out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated CLI. Type "docker help" to see modeled commands.','muted');renderWorld();renderLesson();maybeWarmup();initializing=false;
 </script>
+
+<script>
+(function(){
+ const main=document.querySelector('main.wrap,main');
+ if(!main)return;
+ const layout=main.querySelector(':scope > .layout');
+ if(layout){layout.classList.add('desktop-split-layout');return;}
+ if(main.querySelector(':scope > .desktop-workspace'))return;
+ const hero=main.querySelector(':scope > .hero');
+ const candidates=Array.from(main.children).filter(el=>el!==hero&&!el.classList.contains('warm-card'));
+ if(!candidates.length)return;
+ let visual=candidates.find(el=>el.matches('.scene-panel,.visual'));
+ if(!visual)visual=candidates.find(el=>el.querySelector('.diagram,.flow,.world,.modes,.scene-stage'));
+ if(!visual)visual=candidates.find(el=>el.matches('.panel,section,aside'));
+ if(!visual)return;
+ const workspace=document.createElement('div');
+ workspace.className='desktop-workspace';
+ const visualCol=document.createElement('div');
+ visualCol.className='workspace-visual';
+ const toolsCol=document.createElement('div');
+ toolsCol.className='workspace-tools';
+ main.insertBefore(workspace,hero?hero.nextSibling:candidates[0]);
+ workspace.append(visualCol,toolsCol);
+ visualCol.appendChild(visual);
+ candidates.filter(el=>el!==visual).forEach(el=>toolsCol.appendChild(el));
+})();
+</script>
+
 </body></html>
