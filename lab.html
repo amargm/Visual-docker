@@ -125,6 +125,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
  .task h2{font-size:24px}
 }
 @media(max-width:420px){.topin{padding:0 12px}.lab-main{padding:12px}.workspace-visual>.scene-panel{height:235px}.workspace-visual>.panel{height:200px}.task .row .btn{min-height:44px}}
+
+#scene[hidden]{display:none!important}
+.workspace-visual .panelbody>.row{display:none!important}
 </style>
 </head>
 <body>
@@ -480,15 +483,8 @@ out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated
  const stage=scene.querySelector('.scene-stage');
  if(stage&&!stage.querySelector('#sceneEmpty')){const empty=document.createElement('div');empty.id='sceneEmpty';empty.setAttribute('role','status');empty.textContent='Nothing running yet. Type a command below.';stage.appendChild(empty)}
  terminal.querySelector('.panelhead')?.remove();
- terminal.querySelector('.panelbody > .hint')?.remove();
- terminal.querySelector('.panelbody > .row')?.remove();
- terminal.querySelector('.panelbody > .notice')?.remove();
- lesson.querySelector('.panelhead')?.remove();
- lesson.querySelector('#conceptNote')?.remove();lesson.querySelector('#taskPart')?.remove();lesson.querySelector('#taskWhy')?.remove();lesson.querySelector('.inspector')?.remove();
  const reset=terminal.querySelector('#reset'),actions=lesson.querySelector('.row'),next=lesson.querySelector('#nextTask');
  if(reset&&actions)actions.insertBefore(reset,next||null);
- const mission=lesson.querySelector('#mission');if(mission?.closest('.taskbox'))mission.closest('.taskbox').classList.add('mission-copy');
- const count=lesson.querySelector('#taskCount');if(count)count.hidden=true;
 })();
 </script>
 
