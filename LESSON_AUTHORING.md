@@ -49,7 +49,7 @@ L1 is the first implementation/template. The engine, ghost terminal, view toggle
 
 Do not merge the explanation, command execution and instructions into one panel. Every lesson uses three persistent areas:
 
-- **Docker canvas:** the same evolving scene for Hook, Reveal, Watch, Predict and Try.
+- **Docker canvas / live container map:** one and the same visual surface. Reuse the lab's actual live host/container map; never create a second explanatory diagram or replace the map with decorative concept cards. Add teaching labels beside or over the map only when they do not obscure its live state. Hook, Reveal, Watch, Predict and Try all use this same map.
 - **Terminal:** the actual simulator terminal. Ghost typing is shown in this pane; Try commands must be entered and executed here so the canvas reflects the result.
 - **Lab context:** concise explanation, current goal, term tags, metaphor boundary, Go deeper, choices, hints and phase controls.
 
