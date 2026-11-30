@@ -249,6 +249,23 @@ if(sub==='image'){
 if(sub==='images'){out('REPOSITORY   TAG   IMAGE ID');const images=Array.isArray(state.images)?state.images:[];images.forEach(x=>{const slash=x.lastIndexOf('/'),colon=x.lastIndexOf(':'),tag=colon>slash?x.slice(colon+1):'latest',repo=colon>slash?x.slice(0,colon):x;out(repo+'   '+tag+'   simulated')});if(!images.length)out('No images in simulated local cache.','muted');return}
 if(sub==='version'){out('Docker version 27.0.0, build dockside-sim (simulated)');return}
 if(!['logs','exec','stop','start','restart','rm','inspect','stats'].includes(sub))throw new Error('Unknown command: '+sub+'. Try "docker help".');
+if(sub==='stats'){
+  const args=a.slice(2);let noStream=false,targets=[];
+  for(let i=0;i<args.length;i++){if(args[i]==='--no-stream')noStream=true;else if(args[i].startsWith('-'))throw new Error('Unsupported docker stats option: '+args[i]+'. Supported: --no-stream.');else targets.push(args[i])}
+  const selected=targets.length?targets.map(n=>{const found=byName(n);if(!found)throw new Error('No such container: '+n);return found}):state.containers.filter(x=>x.status==='running');
+  if(selected.some(x=>x.status!=='running'))throw new Error('Container is not running. docker stats only reports live resource usage for running containers.');
+  if(!selected.length){out('No running containers.','muted');return}
+  out('CONTAINER   CPU %   MEM USAGE / LIMIT   MEM %   NET I/O   BLOCK I/O   PIDS');
+  selected.forEach(x=>{
+    const used=Math.min(x.memoryBytes||Infinity,4*1048576+x.ports.length*524288+Object.keys(x.env).length*262144);
+    const limit=x.memoryBytes?x.memoryBytes:0,mem=used>=1048576?(used/1048576).toFixed(1)+'MiB':Math.round(used/1024)+'KiB',lim=limit?(limit/1048576).toFixed(limit%1048576?1:0)+'MiB':'unlimited';
+    const cpu=(0.1+(x.logs.length%5)*0.1).toFixed(1)+'%';const pct=limit?(used/limit*100).toFixed(1)+'%':'—';
+    out(x.name+'   '+cpu+'   '+mem+' / '+lim+'   '+pct+'   0B / 0B   0B / 0B   1');
+    if(current===4&&x.name==='bounded')state.evidence.l4StatsId=x.id;
+  });
+  if(!noStream)out('Note: values are deterministic simulated estimates, not live host measurements.','muted');
+  persist();check();return
+}
 let name,force=false;
 if(sub==='rm'){
   const args=a.slice(2),names=[];
@@ -291,23 +308,7 @@ if(sub==='inspect'){
   const inspection={Id:c.id,Created:c.created,Path:'/simulated-entrypoint',Args:[],State:{Status:c.status,Running:c.status==='running',Paused:false,Restarting:false,OOMKilled:false,Dead:false,Pid:0,Error:'',StartedAt:c.startedAt||'',FinishedAt:c.finishedAt||'',ExitCode:c.exitCode||0},Image:'sha256:simulated-'+c.image.replace(/[^a-zA-Z0-9]/g,'').slice(0,32),Name:'/'+c.name,RestartCount:c.restartCount||0,Config:{Hostname:c.id.slice(0,12),Image:c.image,Env:Object.entries(c.env).map(([k,v])=>k+'='+v),Cmd:null,Labels:{'io.dockside.simulator':'true'}},HostConfig:{Binds:[],NetworkMode:'bridge',PortBindings:bindings,Memory:c.memoryBytes,RestartPolicy:{Name:c.restart,MaximumRetryCount:0}},NetworkSettings:{Ports:Object.fromEntries(c.ports.map(p=>[p.container+'/tcp',[{HostIp:'0.0.0.0',HostPort:String(p.host)}]])),Networks:{bridge:{NetworkID:'simulated-bridge',IPAddress:'172.17.0.'+(10+(Number(c.id.slice(0,3))||1)),Gateway:'172.17.0.1'}}}};
   out(JSON.stringify(inspection,null,2),'muted');if(current===4&&c.name==='bounded')state.evidence.l4InspectId=c.id;persist();check();return
 }
-if(sub==='stats'){
-  const args=a.slice(2);let noStream=false,targets=[];
-  for(let i=0;i<args.length;i++){if(args[i]==='--no-stream')noStream=true;else if(args[i].startsWith('-'))throw new Error('Unsupported docker stats option: '+args[i]+'. Supported: --no-stream.');else targets.push(args[i])}
-  const selected=targets.length?targets.map(n=>{const found=byName(n);if(!found)throw new Error('No such container: '+n);return found}):state.containers.filter(x=>x.status==='running');
-  if(selected.some(x=>x.status!=='running'))throw new Error('Container is not running. docker stats only reports live resource usage for running containers.');
-  if(!selected.length){out('No running containers.','muted');return}
-  out('CONTAINER   CPU %   MEM USAGE / LIMIT   MEM %   NET I/O   BLOCK I/O   PIDS');
-  selected.forEach(x=>{
-    const used=Math.min(x.memoryBytes||Infinity,4*1048576+x.ports.length*524288+Object.keys(x.env).length*262144);
-    const limit=x.memoryBytes?x.memoryBytes:0,mem=used>=1048576?(used/1048576).toFixed(1)+'MiB':Math.round(used/1024)+'KiB',lim=limit?(limit/1048576).toFixed(limit%1048576?1:0)+'MiB':'unlimited';
-    const cpu=(0.1+(x.logs.length%5)*0.1).toFixed(1)+'%';const pct=limit?(used/limit*100).toFixed(1)+'%':'—';
-    out(x.name+'   '+cpu+'   '+mem+' / '+lim+'   '+pct+'   0B / 0B   0B / 0B   1');
-    if(current===4&&x.name==='bounded')state.evidence.l4StatsId=x.id;
-  });
-  if(!noStream)out('Note: values are deterministic simulated estimates, not live host measurements.','muted');
-  persist();check();return
-}
+
 }catch(err){out(err.message||'Command failed.','bad')}}
 
 /* ---------------- live isometric host scene ---------------- */
