@@ -141,7 +141,7 @@ function normalizeState(raw){
   }
   const warmSeen=Array.isArray(raw.warmSeen)?[...new Set(raw.warmSeen.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=4))]:[];
   const imageSet=new Set();
-  if(Array.isArray(raw.images))for(const image of raw.images.slice(0,300))if(typeof image==='string'&&/^[\\w][\\w./:-]{0,127}$/.test(image))imageSet.add(image);
+  if(Array.isArray(raw.images))for(const image of raw.images.slice(0,300))if(typeof image==='string'&&/^[\w][\w./:-]{0,127}$/.test(image))imageSet.add(image);
   containers.forEach(c=>imageSet.add(c.image));
   const current=Number(raw.current);
   const maxId=containers.reduce((max,c)=>Math.max(max,Number(c.id.slice(0,3))||0),0);
