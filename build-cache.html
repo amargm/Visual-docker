@@ -39,9 +39,9 @@ function build(tag='dockside-api:v1'){
   const op=m[1].toUpperCase(),arg=m[2];let input=arg;
   if(op==='FROM'&&i!==0)throw Error('FROM must be the first instruction.');
   if(op==='COPY'){
-   if(arg.includes('package')){if(!hasPkg)throw Error('Dependency manifests are missing or excluded from build context.');seenPkg=true;input+='|deps:'+state.depVersion}
-   else if(arg.includes('src')||arg===' . '||arg==='.'){if(!hasSrc)throw Error('Application source is missing or excluded from build context.');seenSource=true;input+='|src:'+state.sourceVersion}
-   else if(arg==='.'||arg.startsWith('. ')){input+='|context:'+contextSig;seenSource=hasSrc;seenPkg=hasPkg}
+   if(arg==='.'||arg.startsWith('./')){if(!hasPkg||!hasSrc)throw Error('Whole-context COPY needs package manifests and application source in the build context.');seenPkg=true;seenSource=true;input+='|context:'+contextSig}
+   else if(arg.includes('package')){if(!hasPkg)throw Error('Dependency manifests are missing or excluded from build context.');seenPkg=true;input+='|deps:'+state.depVersion}
+   else if(arg.includes('src')){if(!hasSrc)throw Error('Application source is missing or excluded from build context.');seenSource=true;input+='|src:'+state.sourceVersion}
    else throw Error('This L6 model supports COPY of package manifests, src/ or the whole context (.).');
   }
   if(op==='RUN'&&/npm ci/.test(arg)){if(!seenPkg)throw Error('Copy package manifests before running npm ci.');installed=true;input+='|lock:'+state.depVersion}
