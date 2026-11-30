@@ -52,13 +52,86 @@
 @media(max-width:1080px){.desktop-workspace{grid-template-columns:minmax(0,1fr)}.workspace-visual,.desktop-split-layout>section:first-child{position:static;max-height:none;overflow:visible}.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.desktop-workspace{gap:10px;margin-top:10px}}
 
+
+/* Focused Dockside lesson screen */
+:root{--accent:#f07855}
+:root[data-theme=light]{--accent:#b94a2b}
+html,body{height:100%;min-height:100%;overflow:hidden}
+body{font-size:15px}
+.top{height:62px;position:relative;background:var(--bg);backdrop-filter:none}
+.topin{width:100%;max-width:none;height:62px;min-height:62px;padding:0 24px;display:grid;grid-template-columns:auto 1fr auto;gap:24px}
+.brand{font-size:18px;letter-spacing:-.04em}.brand span{color:inherit}
+.topin>.btn{font-size:14px;padding:9px 13px}
+.levels{margin:0;display:flex;justify-content:center;gap:6px;align-items:center}
+.level{min-width:38px;max-width:42px;flex:0 0 38px;padding:6px 9px;border-radius:9px;background:transparent;border-color:transparent;text-align:center}
+.level b{display:block;font-size:14px;color:var(--muted);font-weight:650}
+.level small{display:block;min-height:13px;font-size:13px;color:var(--muted)}
+.level.active{border-color:var(--line);background:var(--panel2)}.level.active b{color:var(--ink)}
+.lab-main{width:100%;height:calc(100dvh - 62px);max-width:none;margin:0;padding:20px 24px 24px;overflow:hidden}
+.hero,.lab-main>:scope>.levels{display:none!important}
+.desktop-workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:stretch;width:100%;height:100%;margin:0}
+.workspace-visual{display:grid;grid-template-rows:minmax(0,1fr) 218px;gap:18px;min-height:0;max-height:none;overflow:hidden;position:static}
+.workspace-visual>.scene-panel,.workspace-visual>.panel{min-width:0;min-height:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.workspace-visual>.scene-panel{display:grid;grid-template-rows:minmax(0,1fr)}
+.scene-stage{height:100%;min-height:0;padding:0;display:grid;place-items:center;background:transparent}
+#scene{display:block;width:100%;height:100%;max-height:100%;overflow:visible}
+#sceneEmpty{font-size:18px;line-height:1.5;color:var(--muted);text-align:center;padding:24px}
+.scene-legend,.scene-panel>.panelhead{display:none!important}
+.workspace-visual>.panel .panelbody{height:100%;padding:0}
+.workspace-visual>.panel .terminal{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:12px;background:#080d15;box-shadow:none}
+.termhead{display:none!important}
+.output{height:100%;min-height:72px;max-height:150px;padding:12px 15px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#dbe5f1}
+.prompt{min-height:52px;padding:9px 13px;gap:10px}
+.prompt span{font-size:13px;color:#c5d0df}.prompt input{font-size:13px;line-height:1.4}
+.prompt button{font-size:14px;padding:8px 16px;background:var(--accent);color:#1b100d;border-radius:8px}
+.workspace-visual .panelhead,.workspace-visual .panelbody>.hint,.workspace-visual .panelbody>.row,.workspace-visual .panelbody>.notice{display:none!important}
+.desktop-workspace>aside.panel{min-width:0;min-height:0;height:100%;overflow:auto;border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.desktop-workspace>aside>.panelhead{display:none!important}
+.desktop-workspace>aside>.panelbody{padding:2px 0 10px 24px}
+.task{padding:0}.task h2{font-size:26px;line-height:1.18;letter-spacing:-.04em;margin:2px 0 17px}
+.task .mission-copy{padding:0;margin:0 0 24px;background:transparent;border:0}
+.task .mission-copy>b{display:none}.task .mission-copy p,#mission{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+#taskLabel,#taskCount,#taskPart,#taskWhy,#conceptNote,.inspector{display:none!important}
+.checklist{display:grid;gap:15px;margin:0 0 25px}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--muted)}
+.check i{width:19px;height:19px;border-radius:50%;border:1px solid var(--dim);font-size:13px;color:var(--ink);margin-top:0}
+.check.done{color:var(--ink)}.check.done i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.task .row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0}
+.task .row .btn{min-height:42px;width:100%;font-size:14px;border-radius:9px;padding:9px 12px}
+#nextTask{grid-column:1/-1}
+.btn{font-size:14px}.btn.primary{background:var(--accent);color:#1b100d;border:0}
+#hintText{font-size:14px;line-height:1.5;color:var(--muted);margin-top:13px;min-height:20px}#hintText:empty{display:none}
+.level.active{border-color:var(--line);background:var(--panel2)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.good,.bad,.cmd{color:inherit;font-weight:600}
+.warm-card{font-size:14px}.warm-card .eyebrow{font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted)}
+@keyframes containerPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.container-box{animation:containerPop .22s ease-out both}
+.map-name{font:650 17px ui-sans-serif,system-ui;fill:var(--ink)}.map-image{font:14px ui-monospace,monospace;fill:var(--muted)}.map-status{font:14px ui-sans-serif,system-ui;fill:var(--muted)}
+:root[data-theme=light] .workspace-visual>.panel .terminal{background:#101722;border-color:#435064}
+:root[data-theme=light] .output{color:#f0f4f8}
+@media(prefers-reduced-motion:reduce){.container-box{animation:none!important}}
+@media(max-width:819px){
+ html,body{height:auto;min-height:100%;overflow:auto}
+ .top{height:56px}.topin{height:56px;min-height:56px;padding:0 16px;grid-template-columns:1fr auto;gap:12px}
+ .topin #levelNav{display:none}
+ .lab-main{height:auto;min-height:calc(100dvh - 56px);padding:16px;overflow:visible}
+ .desktop-workspace{display:flex;flex-direction:column;gap:22px;height:auto}
+ .workspace-visual{display:contents}
+ .workspace-visual>.scene-panel{height:270px;min-height:220px;order:1}
+ .workspace-visual>.panel{height:210px;min-height:190px;order:2}
+ .desktop-workspace>aside.panel{height:auto;min-height:250px;overflow:visible;order:3;border-left:0;border-top:1px solid var(--line);padding-top:18px}
+ .desktop-workspace>aside>.panelbody{padding:0}
+ .task h2{font-size:24px}
+}
+@media(max-width:420px){.topin{padding:0 12px}.lab-main{padding:12px}.workspace-visual>.scene-panel{height:235px}.workspace-visual>.panel{height:200px}.task .row .btn{min-height:44px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap topin"><a class="brand" href="index.html">◆ Dock<span>side</span> <small style="font-size:9px;color:var(--dim);letter-spacing:.1em">/ RUN LAB</small></a><div class="row"><button class="btn" id="theme" type="button">Light theme</button><a class="btn" href="index.html">← Landscape</a></div></div></header>
-<main class="wrap">
+<header class="top"><div class="topin"><a class="brand" href="index.html">◆ Dock<span>side</span></a><nav class="levels" id="levelNav" aria-label="Levels"></nav><button class="btn" id="theme" type="button">Light theme</button></div></header>
+<main class="lab-main">
 <section class="hero"><div><div class="eyebrow">Interactive command lab · L1–L4</div><h1>Run it. Break it. Understand it.</h1><p>Practice Docker commands against a browser-based model. Commands change a simulated container world, so you can safely experiment and inspect the result.</p></div></section>
-<nav class="levels" id="levelNav" aria-label="Run lab levels"></nav>
+
 
 <section class="panel scene-panel" aria-label="Live Docker host visualization">
   <div class="panelhead"><b>Your host machine · live container map</b><span id="sceneHostCount" style="font-size:10px;color:var(--muted)">0 containers</span></div>
@@ -79,6 +152,7 @@
 <text x="210" y="258" text-anchor="middle" fill="#9aabc2" font-size="10">HOST MACHINE · SHARED KERNEL</text>
 </g>
     </svg>
+    <div id="sceneEmpty" role="status">Nothing running yet. Type a command below.</div>
     <div class="scene-legend">
       <span><i class="scene-dot"></i> Running container</span>
       <span><i class="scene-dot stopped"></i> Stopped container</span>
@@ -89,7 +163,7 @@
 
 <div class="grid">
 <section class="panel"><div class="panelhead"><b>Terminal · simulated Docker CLI</b><span class="kbd">Enter ↵</span></div><div class="panelbody"><div class="terminal"><div class="termhead"><span>dockside@lab:~</span><span>docker · sandbox</span></div><div class="output" id="output" role="log" aria-live="polite"></div><form class="prompt" id="commandForm"><span>$</span><input id="command" autocomplete="off" spellcheck="false" aria-label="Docker command" placeholder="docker run -d --name web nginx"><button>Run</button></form></div><div class="hint">Try <span class="kbd">docker help</span>, <span class="kbd">docker ps -a</span>, or use the task example.</div><div class="row" style="margin-top:12px"><button class="btn" id="clear" type="button">Clear terminal</button><button class="btn" id="reset" type="button">Reset lab world</button><button class="btn" id="example" type="button">Insert example</button></div><div class="notice">Educational simulator only — not a real Docker daemon. It does not pull images, create host containers or consume host resources. Lab state is saved in this browser.<div id="persistenceStatus" role="status" aria-live="polite" style="margin-top:6px"></div></div></div></section>
-<aside class="panel"><div class="panelhead"><b id="taskLabel">Level 1 · First container</b><span id="taskCount" style="font-size:10px;color:var(--muted)">0 / 3</span></div><div class="panelbody task"><div class="eyebrow" id="taskPart">RUN · LEVEL 1</div><h2 id="taskTitle">See something run.</h2><p id="taskWhy"></p><div class="taskbox"><b>Your mission</b><p id="mission"></p></div><div class="taskbox" id="conceptNote"><b>What to notice</b><p></p></div><div class="checklist" id="checklist"></div><div class="row"><button class="btn" id="hint" type="button">Show a hint</button><button class="btn primary" id="nextTask" type="button">Next level →</button></div><div id="hintText" class="hint" aria-live="polite"></div><div class="inspector"><div class="metric"><small>Containers in this lab</small><b id="containerCount">0</b></div><div class="containers" id="containerList"><span class="hint">No containers yet.</span></div></div></div></aside>
+<aside class="panel"><div class="panelhead"><b id="taskLabel">Level 1 · First container</b><span id="taskCount" style="font-size:10px;color:var(--muted)">0 / 3</span></div><div class="panelbody task"><div class="eyebrow" id="taskPart">RUN · LEVEL 1</div><h2 id="taskTitle">See something run.</h2><p id="taskWhy"></p><div class="taskbox"><b>Your mission</b><p id="mission"></p></div><div class="taskbox" id="conceptNote"><b>What to notice</b><p></p></div><div class="checklist" id="checklist"></div><div class="row"><button class="btn" id="hint" type="button">Hint</button><button class="btn" id="reset" type="button">Reset</button><button class="btn primary" id="nextTask" type="button">Next level</button></div><div id="hintText" class="hint" aria-live="polite"></div><div class="inspector"><div class="metric"><small>Containers in this lab</small><b id="containerCount">0</b></div><div class="containers" id="containerList"><span class="hint">No containers yet.</span></div></div></div></aside>
 </div>
 </main>
 <div class="warm-overlay" id="warmOverlay" role="dialog" aria-modal="true" aria-labelledby="warmTitle"><div class="warm-card"><div class="eyebrow">Warm-up · spaced recall</div><div class="warm-top"><h2 id="warmTitle">Before this level</h2><span id="warmCount" class="hint"></span></div><p id="warmSource" class="hint">Recall from earlier levels and cards missed previously.</p><div id="warmBody"></div><div class="warm-actions"><button class="btn" id="skipWarm" type="button">Skip warm-up</button></div></div></div>
@@ -204,7 +278,7 @@ const requestedHosts=new Set();for(const p of parsedPorts){if(requestedHosts.has
 if(memory&&!parseMemory(memory))throw new Error('Invalid memory value. Try 128m, 512m or 1g.');
 if(!['no','always','unless-stopped','on-failure'].includes(restart))throw new Error('Unsupported restart policy: '+restart);
 const now=new Date().toISOString();const c={id:String(state.nextId).padStart(3,'0')+'a1b2c3d4e5f6',name,image,status:'running',detached,ports:parsedPorts,env,memory,memoryBytes:memory?parseMemory(memory):0,restart,logs:['Container created from '+image,'Application started successfully.'],created:now,startedAt:now,finishedAt:'',exitCode:0,restartCount:0};
-state.nextId++;state.containers.push(c);state.images=Array.isArray(state.images)?state.images:[];if(!state.images.includes(image))state.images.push(image);out('Simulated container created: '+c.id.slice(0,12),'good');out('NAME       IMAGE       STATUS       PORTS');out(c.name.padEnd(11)+c.image.padEnd(12)+'Up          '+(ports.map(p=>p).join(', ')||'—'));renderWorld();persist()}
+state.nextId++;state.containers.push(c);state.images=Array.isArray(state.images)?state.images:[];if(!state.images.includes(image))state.images.push(image);out('Container started: '+c.name,'good');if(current===1&&!detached)out('Add -d to run in the background.','muted');renderWorld();persist()}
 function requireContainer(sub,name){if(!name)throw new Error('docker '+sub+' requires a container name or ID.');const c=byName(name);if(!c)throw new Error('No such container: '+name);return c}
 function assertHostPortsAvailable(container){for(const p of container.ports){const owner=state.containers.find(other=>other!==container&&other.status==='running'&&other.ports.some(bound=>bound.host===p.host));if(owner)throw new Error('Cannot start '+container.name+': host port '+p.host+' is already allocated by running container '+owner.name+'. Stop or reconfigure the other container first.')}}
 function execute(raw){const cmd=raw.trim();if(!cmd)return;promptLine(cmd);try{const a=tokenize(cmd);if(a[0]!=='docker')throw new Error('This lab accepts docker CLI commands. Try "docker help".');const sub=a[1];if(!sub||sub==='help'){out('Supported commands: run, ps, logs, exec, stop, start, restart, rm, inspect, stats, images, pull, rmi, image inspect, version');out('Options modeled: run -d --name -p -e --memory --restart; ps -a; rm -f; pull; rmi; image inspect.','muted');return}
@@ -341,38 +415,37 @@ function sceneCube(x,y,h,stopped){
   return s;
 }
 function renderScene(){
-  const list=state.containers.slice(0,9),g=[];
-  g.push(scenePoly([[-.35,3.35,0],[3.35,3.35,0],[3.35,3.35,-13],[-.35,3.35,-13]],'slab-l'));
-  g.push(scenePoly([[3.35,-.35,0],[3.35,3.35,0],[3.35,3.35,-13],[3.35,-.35,-13]],'slab-r'));
-  g.push(scenePoly([[-.35,-.35,0],[3.35,-.35,0],[3.35,3.35,0],[-.35,3.35,0]],'slab-top'));
-  for(let i=0;i<=3;i++){g.push('<path class="gridline" d="M'+scenePoint(i,0,0)+'L'+scenePoint(i,3,0)+'"/>');g.push('<path class="gridline" d="M'+scenePoint(0,i,0)+'L'+scenePoint(3,i,0)+'"/>')}
-  const [lx,ly]=scenePoint(-.35,3.35,-13);
-  g.push('<text class="cap" x="'+lx+'" y="'+(ly+15)+'">host machine · shared kernel</text>');
-  g.push('<g transform="translate(14 12)"><rect class="chipbox" width="112" height="28" rx="14"/><circle cx="15" cy="14" r="4" fill="var(--accent)"/><text x="28" y="18" style="font:600 10px ui-monospace,monospace;fill:var(--ink)">image registry</text></g>');
-  if(!list.length){const [x,y]=scenePoint(1.5,1.5,52);g.push('<text class="cap" text-anchor="middle" x="'+x+'" y="'+y+'">host is empty · run a container</text>')}
-  list.forEach((c,i)=>{
-    const [x,y]=SCENE_SLOTS[i],[tx,ty]=scenePoint(x+.5,y+.5,62),stopped=c.status==='stopped';
-    const meta=c.ports?.length?c.ports.map(p=>p.host+' → '+p.container).join(', '):(c.memory||'');
-    g.push('<g class="drop"><g class="'+(stopped?'':'bob')+'" style="animation-delay:'+(i%3)*.35+'s">'+sceneCube(x,y,30,stopped)+'<text class="lab" x="'+tx+'" y="'+ty+'">'+escapeHtml(c.name)+'</text>'+(meta?'<text class="lab2" x="'+tx+'" y="'+(ty+11)+'">'+escapeHtml(meta)+'</text>':'')+'</g></g>');
-  });
-  const exposed=list.find(c=>c.status==='running'&&c.ports?.length);
-  if(exposed){
-    const i=list.indexOf(exposed),[x,y]=SCENE_SLOTS[i],port=exposed.ports[0].host;
-    g.push('<g><rect class="chipbox" x="288" y="46" width="116" height="44" rx="10"/><path d="M288 60h116" stroke="var(--line)"/><circle cx="298" cy="53" r="2.4" fill="var(--accent)"/><circle cx="306" cy="53" r="2.4" fill="var(--amber)"/><circle cx="314" cy="53" r="2.4" fill="var(--teal)"/><text x="346" y="80" style="font:600 10px ui-monospace,monospace;fill:var(--ink);text-anchor:middle">localhost:'+port+'</text></g>');
-    const [tx,ty]=scenePoint(x+.86,y+.5,18),d='M346 92L'+tx+' '+ty;
-    g.push('<path d="'+d+'" class="flow"/><circle r="3" fill="var(--amber)"><animateMotion dur="1.4s" repeatCount="indefinite" path="'+d+'"/></circle>');
-  }
-  $('#sceneG').innerHTML=g.join('');
-  const n=state.containers.length;
-  $('#sceneHostCount').textContent=n+(n===1?' container':' containers');
+ const list=state.containers;
+ const svg=$('#scene'),group=$('#sceneG'),empty=$('#sceneEmpty');
+ if(!list.length){if(svg)svg.hidden=true;if(empty)empty.hidden=false;if(group)group.innerHTML='';return}
+ if(svg)svg.hidden=false;if(empty)empty.hidden=true;
+ const cols=Math.min(3,Math.max(1,list.length)),boxW=210,boxH=92,gapX=18,gapY=16,rows=Math.ceil(list.length/cols);
+ const totalW=cols*boxW+(cols-1)*gapX,offsetX=(720-totalW)/2,top=26,totalH=top*2+rows*boxH+(rows-1)*gapY,output=[];
+ list.forEach((c,i)=>{
+  const col=i%cols,row=Math.floor(i/cols),x=offsetX+col*(boxW+gapX),y=top+row*(boxH+gapY),stopped=c.status==='stopped';
+  output.push('<g class="container-box '+(stopped?'stopped':'running')+'"><rect x="'+x+'" y="'+y+'" width="'+boxW+'" height="'+boxH+'" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"/>');
+  output.push('<circle cx="'+(x+18)+'" cy="'+(y+22)+'" r="5" fill="var(--muted)"/>');
+  output.push('<text x="'+(x+32)+'" y="'+(y+28)+'" class="map-name">'+escapeHtml(c.name)+'</text>');
+  output.push('<text x="'+(x+18)+'" y="'+(y+57)+'" class="map-image">'+escapeHtml(c.image)+'</text>');
+  output.push('<text x="'+(x+18)+'" y="'+(y+78)+'" class="map-status">'+(stopped?'Stopped':'Running')+'</text></g>');
+ });
+ if(group)group.innerHTML=output.join('');
+ if(svg)svg.setAttribute('viewBox','0 0 720 '+Math.max(180,totalH));
 }
 
 function renderWorld(){renderScene();$('#containerCount').textContent=state.containers.length;$('#containerList').innerHTML=state.containers.length?state.containers.map(c=>'<div class="container"><strong><span>'+escapeHtml(c.name)+' · '+escapeHtml(c.image)+'</span><span class="state '+(c.status==='stopped'?'stopped':'')+'">'+c.status+'</span></strong><small>ID '+c.id.slice(0,12)+' · ports '+(c.ports.map(p=>p.display).join(', ')||'none')+' · memory '+(c.memory||'unlimited')+' · '+(c.detached?'detached':'attached')+'</small></div>').join(''):'<span class="hint">No containers yet.</span>'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function checks(){const web=state.containers.find(c=>c.name==='web'),site=state.containers.find(c=>c.name==='site'),bounded=state.containers.find(c=>c.name==='bounded');if(current===1)return [!!web,!!web&&web.status==='running'&&web.detached,!!web&&state.evidence.l1PsId===web.id];if(current===2){const id=web?.id;return [!!id&&state.evidence.l2LogsId===id,!!id&&state.evidence.l2ExecId===id,!!id&&state.evidence.l2StoppedId===id&&state.evidence.l2StoppedListedId===id,!!id&&state.evidence.l2StartedId===id&&web.status==='running'];}if(current===3)return [!!site&&site.status==='running',!!site&&site.ports.some(p=>p.host===8080&&p.container===80),!!site&&site.env.APP_MODE==='training'];return [!!bounded&&bounded.status==='running',!!bounded&&bounded.memoryBytes===134217728,!!bounded&&(state.evidence.l4InspectId===bounded.id||state.evidence.l4StatsId===bounded.id)]}
-function check(){const lesson=lessons[current-1],arr=checks();$('#checklist').innerHTML=lesson.checks.map((x,i)=>'<div class="check '+(arr[i]?'done':'')+'"><i>'+(arr[i]?'✓':'')+'</i><span>'+x+'</span></div>').join('');const n=arr.filter(Boolean).length;$('#taskCount').textContent=n+' / '+arr.length;$('#taskCount').style.color=n===arr.length?'var(--teal)':'var(--muted)';$('#nextTask').disabled=n!==arr.length&&current===4;$('#nextTask').textContent=current===4?(n===arr.length?'Review complete':'L4 complete'):'Next level →';if(n===arr.length&&!state.evidence['completed'+current]){state.evidence['completed'+current]=true;out('✓ Mission complete. Your progress is saved.','good');persist()}$('#levelNav').querySelectorAll('[data-n]').forEach(b=>{const n=Number(b.dataset.n);b.querySelector('small').textContent=checksFor(n).every(Boolean)?'✓ Completed':'Run'})}
+function check(){
+ const lesson=lessons[current-1],arr=checks(),groups=lesson.checks.length>3?[...lesson.checks.slice(0,2),lesson.checks.slice(2).join(' and ')]:lesson.checks;
+ const indices=lesson.checks.length>3?[[0],[1],Array.from({length:arr.length-2},(_,i)=>i+2)]:arr.map((_,i)=>[i]);
+ $('#checklist').innerHTML=groups.map((label,i)=>{const done=indices[i].every(index=>!!arr[index]);return '<div class="check '+(done?'done':'')+'"><i>'+(done?'✓':'')+'</i><span>'+label+'</span></div>'}).join('');
+ const complete=arr.every(Boolean),n=arr.filter(Boolean).length;$('#taskCount').textContent=n+' / '+arr.length;$('#nextTask').disabled=!complete;$('#nextTask').textContent=current===4?'Finish':'Next level';
+ if(complete&&!state.evidence['completed'+current]){state.evidence['completed'+current]=true;out('✓ Mission complete. Your progress is saved.','good');persist()}
+ $('#levelNav').querySelectorAll('[data-n]').forEach(b=>{const mark=b.querySelector('small');if(mark)mark.textContent=checksFor(Number(b.dataset.n)).every(Boolean)?'✓':''});
+}
 function checksFor(n){const before=current;current=n;const result=checks();current=before;return result}
-function renderLesson(){const l=lessons[current-1];$('#levelNav').innerHTML=lessons.map(x=>'<button class="level '+(x.n===current?'active':'')+'" data-n="'+x.n+'" type="button"><b>L'+x.n+' · '+x.title+'</b><small>'+(checksFor(x.n).every(Boolean)?'✓ Completed':'Run')+'</small></button>').join('');$('#levelNav').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{current=Number(b.dataset.n);persist();renderLesson();maybeWarmup();if(current===1&&window.DocksideLessonRunner&&window.DOCKSIDE_L1_LESSON)window.DocksideLessonRunner.start(window.DOCKSIDE_L1_LESSON)});$('#taskLabel').textContent='Level '+current+' · '+l.title;$('#taskPart').textContent='RUN · LEVEL '+current;$('#taskTitle').textContent=l.title;$('#taskWhy').textContent=l.why;$('#mission').textContent=l.mission;const notes={1:'An image is the template; a container is an instance. Detached mode (-d) returns control to your terminal while the process keeps running.',2:'Logs show process output. Exec starts a process inside a running container. Stop and start affect the same container; rm removes a stopped container.',3:'Port publishing maps HOST_PORT:CONTAINER_PORT. Environment variables provide runtime configuration without rebuilding the image.',4:'A container is an isolated process, not a small virtual machine. Namespaces isolate views of resources; cgroups account for and limit resource use.'};$('#conceptNote p').textContent=notes[current];$('#hintText').textContent='';$('#nextTask').disabled=current===4&&!checks().every(Boolean);check();$('#example').onclick=()=>{$('#command').value=l.example;$('#command').focus()};persist()}
+function renderLesson(){const l=lessons[current-1];$('#levelNav').innerHTML=lessons.map(x=>'<button class="level '+(x.n===current?'active':'')+'" data-n="'+x.n+'" aria-label="Level '+x.n+': '+escapeHtml(x.title)+'" type="button"><b>'+x.n+'</b><small>'+(checksFor(x.n).every(Boolean)?'✓':'')+'</small></button>').join('');$('#levelNav').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{current=Number(b.dataset.n);persist();renderLesson();maybeWarmup();});$('#taskLabel').textContent='Level '+current+' · '+l.title;$('#taskPart').textContent='RUN · LEVEL '+current;$('#taskTitle').textContent=l.title;$('#taskWhy').textContent=l.why;$('#mission').textContent=l.mission;const notes={1:'An image is the template; a container is an instance. Detached mode (-d) returns control to your terminal while the process keeps running.',2:'Logs show process output. Exec starts a process inside a running container. Stop and start affect the same container; rm removes a stopped container.',3:'Port publishing maps HOST_PORT:CONTAINER_PORT. Environment variables provide runtime configuration without rebuilding the image.',4:'A container is an isolated process, not a small virtual machine. Namespaces isolate views of resources; cgroups account for and limit resource use.'};$('#conceptNote p').textContent=notes[current];$('#hintText').textContent='';$('#nextTask').disabled=!checks().every(Boolean);$('#command').placeholder=l.example;check();$('#example').onclick=()=>{$('#command').value=l.example;$('#command').focus()};persist()}
 function courseState(){try{return JSON.parse(localStorage.getItem(COURSE_KEY)||'{}')}catch(e){return {}}}
 function saveCourseState(s){try{localStorage.setItem(COURSE_KEY,JSON.stringify(s))}catch(e){}}
 function maybeWarmup(){if(state.warmSeen.includes(current))return;const course=courseState(),missed=Object.keys(course.review||{}).filter(id=>recallBank[id]||id.startsWith('L1-SCENE-'));warmCards=[...new Set([...lessons[current-1].recall,...missed])].filter(id=>recallBank[id]||(course.review||{})[id]?.scene).slice(0,3);if(!warmCards.length){state.warmSeen.push(current);persist();return}warmIndex=0;warmCorrect=0;$('#warmCount').textContent=warmCards.length+' cards';$('#warmSource').textContent='Recall from earlier levels, including picture cards you missed.';$('#warmOverlay').classList.add('open');drawWarm()}
@@ -382,7 +455,7 @@ $('#skipWarm').onclick=()=>{closeWarm();out('Warm-up skipped. You can continue w
 $('#commandForm').onsubmit=e=>{e.preventDefault();const v=$('#command').value;$('#command').value='';execute(v)};
 $('#clear').onclick=()=>{$('#output').innerHTML='';out('Terminal cleared. Lab state was not changed.','muted')};
 $('#reset').onclick=()=>{if(!confirm('Reset all simulated containers and mission evidence for L1–L4 on this device?'))return;state=blankState();current=1;try{localStorage.removeItem(STORAGE_KEY)}catch(e){}$('#output').innerHTML='';out('Lab world reset. No containers exist.','muted');renderWorld();renderLesson();maybeWarmup()};
-$('#hint').onclick=()=>$('#hintText').textContent=lessons[current-1].hint;
+$('#hint').onclick=()=>{$('#hintText').textContent=lessons[current-1].hint;$('#hintText').hidden=false};
 $('#nextTask').onclick=()=>{if(!checks().every(Boolean)){$('#hintText').textContent='Complete every mission check before moving on.';return}if(current<4){current++;persist();renderLesson();maybeWarmup()}else out('All four Run levels are complete. Return to the landscape to review your progress.','good')};
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';persist()};
 document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';
@@ -392,28 +465,30 @@ out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated
 
 <script>
 (function(){
- const main=document.querySelector('main.wrap,main');
- if(!main)return;
- const layout=main.querySelector(':scope > .layout');
- if(layout){layout.classList.add('desktop-split-layout');return;}
- if(main.querySelector(':scope > .desktop-workspace'))return;
- const hero=main.querySelector(':scope > .hero');
- const candidates=Array.from(main.children).filter(el=>el!==hero&&!el.classList.contains('warm-card'));
- if(!candidates.length)return;
- let visual=candidates.find(el=>el.matches('.scene-panel,.visual'));
- if(!visual)visual=candidates.find(el=>el.querySelector('.diagram,.flow,.world,.modes,.scene-stage'));
- if(!visual)visual=candidates.find(el=>el.matches('.panel,section,aside'));
- if(!visual)return;
- const workspace=document.createElement('div');
- workspace.className='desktop-workspace';
- const visualCol=document.createElement('div');
- visualCol.className='workspace-visual';
- const toolsCol=document.createElement('div');
- toolsCol.className='workspace-tools';
- main.insertBefore(workspace,hero?hero.nextSibling:candidates[0]);
- workspace.append(visualCol,toolsCol);
- visualCol.appendChild(visual);
- candidates.filter(el=>el!==visual).forEach(el=>toolsCol.appendChild(el));
+ const main=document.querySelector('main.lab-main');if(!main)return;
+ const topin=document.querySelector('.topin'),nav=document.querySelector('#levelNav'),theme=document.querySelector('#theme');
+ if(nav&&topin)topin.insertBefore(nav,theme||null);
+ main.querySelector(':scope > .hero')?.remove();
+ main.querySelector(':scope > nav.levels')?.remove();
+ const scene=main.querySelector(':scope > .scene-panel'),grid=main.querySelector(':scope > .grid');
+ const terminal=grid?.querySelector(':scope > section.panel'),lesson=grid?.querySelector(':scope > aside.panel');
+ if(!scene||!terminal||!lesson)throw new Error('Dockside workspace could not find its canvas, terminal and lesson panel.');
+ const workspace=document.createElement('div');workspace.className='desktop-workspace';
+ const visual=document.createElement('div');visual.className='workspace-visual';
+ workspace.append(visual,lesson);main.appendChild(workspace);visual.append(scene,terminal);grid.remove();
+ scene.querySelector('.panelhead')?.remove();scene.querySelector('.scene-legend')?.remove();
+ const stage=scene.querySelector('.scene-stage');
+ if(stage&&!stage.querySelector('#sceneEmpty')){const empty=document.createElement('div');empty.id='sceneEmpty';empty.setAttribute('role','status');empty.textContent='Nothing running yet. Type a command below.';stage.appendChild(empty)}
+ terminal.querySelector('.panelhead')?.remove();
+ terminal.querySelector('.panelbody > .hint')?.remove();
+ terminal.querySelector('.panelbody > .row')?.remove();
+ terminal.querySelector('.panelbody > .notice')?.remove();
+ lesson.querySelector('.panelhead')?.remove();
+ lesson.querySelector('#conceptNote')?.remove();lesson.querySelector('#taskPart')?.remove();lesson.querySelector('#taskWhy')?.remove();lesson.querySelector('.inspector')?.remove();
+ const reset=terminal.querySelector('#reset'),actions=lesson.querySelector('.row'),next=lesson.querySelector('#nextTask');
+ if(reset&&actions)actions.insertBefore(reset,next||null);
+ const mission=lesson.querySelector('#mission');if(mission?.closest('.taskbox'))mission.closest('.taskbox').classList.add('mission-copy');
+ const count=lesson.querySelector('#taskCount');if(count)count.hidden=true;
 })();
 </script>
 
@@ -421,12 +496,6 @@ out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated
 <script src="js/engine/view-toggle.js"></script>
 <script src="js/lessons/l1.js"></script>
 <script src="js/engine/lesson-runner.js"></script>
-<script>
-(function(){
-  if(window.DocksideLessonRunner && window.DOCKSIDE_L1_LESSON && current===1){
-    window.DocksideLessonRunner.start(window.DOCKSIDE_L1_LESSON);
-  }
-})();
-</script>
+
 
 </body></html>
