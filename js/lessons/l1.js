@@ -14,17 +14,17 @@ global.DOCKSIDE_L1_LESSON={
  {id:'list-running',sceneStep:'container-list',caption:'This list shows which crates are running right now. The Docker command for that list is docker ps.',termTag:{object:'dock inventory',term:'docker ps'},concept:'docker-run',metaphorBreaks:'docker ps lists containers known to the daemon; it does not show every process on the host.',goDeeper:'By default docker ps shows running containers. Add -a to include stopped containers.',poke:'The list changes when containers start or stop.'}
  ],
  watch:[{command:'docker run nginx',annotations:[{token:'docker',says:'the Docker tool'},{token:'run',says:'create and start a container'},{token:'nginx',says:'which image blueprint to use'}]}],
- predict:[{id:'predict-port',prompt:'After this, can customers reach the site?',options:[{thumb:'door-closed',icon:'🚪',label:'Door closed · not reachable'},{thumb:'door-open',icon:'🚪',label:'Door open · reachable'}],correctIndex:0,explainWrong:{1:'The container starts, but no host port was published. Running is not the same as reachable.'}},
- {id:'predict-ps',prompt:'What will docker ps show by default?',options:[{thumb:'running-only',icon:'📦',label:'Only containers that are running'},{thumb:'all-states',icon:'📦',label:'Running and stopped containers'}],correctIndex:0,executeOnPredict:false,explainWrong:{1:'By default, docker ps lists running containers. Use -a to include stopped ones.'}}],
+ predict:[{id:'predict-port',prompt:'After this, can customers reach the site?',options:[{thumb:'door-closed',icon:'🚪🔒',label:'Door closed · not reachable'},{thumb:'door-open',icon:'🚪🔓',label:'Door open · reachable'}],correctIndex:0,explainWrong:{1:'The container starts, but no host port was published. Running is not the same as reachable.'}},
+ {id:'predict-ps',prompt:'What will docker ps show by default?',options:[{thumb:'running-only',icon:'📦🟢',label:'Only containers that are running'},{thumb:'all-states',icon:'📦⏸️',label:'Running and stopped containers'}],correctIndex:0,executeOnPredict:false,explainWrong:{1:'By default, docker ps lists running containers. Use -a to include stopped ones.'}}],
  try:[
  {rung:'worked',concept:'port-publishing',instruction:'The command is filled in. Press Enter and watch the container appear.',prefill:'docker run -p 8080:80 nginx',expected:'docker run -p 8080:80 nginx',accept:['docker run -p 8080:80 nginx']},
  {rung:'completion',concept:'container',instruction:'Complete the command by naming your container. Choose one flag, then press Enter.',template:'docker run -d ___ nginx',choices:['--name web','--name site','--name api'],prefill:'',expected:'docker run -d --name web nginx',accept:['docker run -d --name web nginx']},
  {rung:'free',concept:'docker-run',instruction:'Situation: your teammate asks what is running right now. Use the terminal to show the running containers.',goal:'A teammate asks what is running right now. Show the running containers.',prefill:'',accept:['docker ps']}
  ],
  recall:[
- {type:'scene-pick',prompt:'Which scene shows a stopped container?',correct:'stopped',options:[{value:'stopped',icon:'📦',label:'A crate resting with a paused marker'},{value:'running',icon:'📦',label:'A crate glowing and running'},{value:'image',icon:'📘',label:'A blueprint in the catalogue'}]},
+ {type:'scene-pick',prompt:'Which scene shows a stopped container?',correct:'stopped',options:[{value:'stopped',icon:'📦⏸️',label:'A crate resting with a paused marker'},{value:'running',icon:'📦🟢',label:'A crate glowing and running'},{value:'image',icon:'📘',label:'A blueprint in the catalogue'}]},
  {type:'scene-pick',prompt:'Which scene shows an image?',correct:'image',options:[{value:'container',icon:'📦',label:'A running crate'},{value:'image',icon:'📘',label:'A reusable blueprint'}]},
- {type:'scene-pick',prompt:'Which scene lets customers reach the app?',correct:'published',options:[{value:'closed',icon:'🚪',label:'A closed door'},{value:'published',icon:'🚪',label:'An open published door'}]}
+ {type:'scene-pick',prompt:'Which scene lets customers reach the app?',correct:'published',options:[{value:'closed',icon:'🚪🔒',label:'A closed door'},{value:'published',icon:'🚪🔓',label:'An open published door'}]}
  ],
  concepts:['container','image','docker-run','port-publishing']
  },
