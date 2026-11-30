@@ -29,7 +29,7 @@ CMD ["nginx", "-g", "daemon off;"]</textarea><p class="explain">The builder read
 const KEY='dockside-build-l5-v1', COURSE='dockside-curriculum-v2';
 const $=s=>document.querySelector(s);
 const starter='FROM nginx:alpine\nWORKDIR /usr/share/nginx/html\nCOPY index.html .\nCOPY site.css ./site.css\nEXPOSE 80\nCMD ["nginx", "-g", "daemon off;"]';
-let state={cache:{},built:false,tag:'',second:false,theme:'dark',history:[]};
+let state={cache:{},built:false,tag:'',second:false,buildCount:0,theme:'dark',history:[]};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));const c=JSON.parse(localStorage.getItem(COURSE)||'{}');c.currentLevel=5;localStorage.setItem(COURSE,JSON.stringify(c))}catch(e){out('Browser storage is unavailable; this session may not persist.','bad')}}
 function out(s,cls=''){const d=document.createElement('div');d.className='line '+cls;d.textContent=s;$('#output').append(d);$('#output').scrollTop=$('#output').scrollHeight}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -44,7 +44,7 @@ function render(){
 function parseAndBuild(tag='dockside-site:v1'){
  const lines=$('#dockerfile').value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
  if(!lines.length||!/^FROM\s+\S+/i.test(lines[0]))throw Error('A Dockerfile must start with a valid FROM instruction.');
- const layers=[],seen=new Set();let from=false,workdir=false,copy=false,expose=false,cmd=false;
+ const layers=[];let from=false,previous='BASE',workdir=false,copy=false,expose=false,cmd=false;
  for(let i=0;i<lines.length;i++){
   const line=lines[i],m=line.match(/^(FROM|WORKDIR|COPY|EXPOSE|CMD)\s+(.+)$/i);
   if(!m)throw Error('Line '+(i+1)+': unsupported or malformed instruction. This lab models FROM, WORKDIR, COPY, EXPOSE and CMD.');
@@ -88,7 +88,7 @@ function runCommand(raw){
   else throw Error('This level supports docker build -t NAME:TAG ., docker images and docker history.');
  }catch(e){out('Error: '+e.message,'bad')}
 }
-$('#build').onclick=()=>build('dockside-site:v1');$('#reset').onclick=()=>{state={cache:{},built:false,tag:'',second:false,theme:state.theme,history:[]};$('#dockerfile').value=starter;$('#siteCss').checked=true;$('#output').innerHTML='';out('Lab reset. Build context and cache cleared.','muted');save();render()};
+$('#build').onclick=()=>build('dockside-site:v1');$('#reset').onclick=()=>{state={cache:{},built:false,tag:'',second:false,buildCount:0,theme:state.theme,history:[]};$('#dockerfile').value=starter;$('#siteCss').checked=true;$('#output').innerHTML='';out('Lab reset. Build context and cache cleared.','muted');save();render()};
 $('#sample').onclick=()=>{$('#dockerfile').value=starter;$('#siteCss').checked=true;out('Starter Dockerfile restored.','muted')};
 $('#commandForm').onsubmit=e=>{e.preventDefault();const v=$('#command').value;$('#command').value='';runCommand(v)};
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();render()};
