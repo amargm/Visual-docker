@@ -44,7 +44,7 @@ function render(){
 function parseAndBuild(tag='dockside-site:v1'){
  const lines=$('#dockerfile').value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
  if(!lines.length||!/^FROM\s+\S+/i.test(lines[0]))throw Error('A Dockerfile must start with a valid FROM instruction.');
- const layers=[];let from=false,previous='BASE';
+ const layers=[];let from=false,previous='BASE',copiedIndex=false;
  for(let i=0;i<lines.length;i++){
   const line=lines[i],m=line.match(/^(FROM|WORKDIR|COPY|EXPOSE|CMD)\s+(.+)$/i);
   if(!m)throw Error('Line '+(i+1)+': unsupported or malformed instruction. This lab models FROM, WORKDIR, COPY, EXPOSE and CMD.');
@@ -53,7 +53,7 @@ function parseAndBuild(tag='dockside-site:v1'){
   if(op==='WORKDIR'){if(!from||!arg.startsWith('/'))throw Error('WORKDIR must use an absolute path after FROM.');workdir=true}
   if(op==='COPY'){
    const parts=arg.split(/\s+/);if(parts.length<2)throw Error('COPY needs a source and destination.');
-   for(const src of parts.slice(0,-1)){if(src==='site.css'&&!$('#siteCss').checked)throw Error('COPY cannot find site.css in the build context. Add it back or remove that COPY instruction.');if(!['index.html','site.css','assets/logo.svg'].includes(src))throw Error('COPY source "'+src+'" is not present in this build context.')}
+   for(const src of parts.slice(0,-1)){if(src==='index.html')copiedIndex=true;if(src==='site.css'&&!$('#siteCss').checked)throw Error('COPY cannot find site.css in the build context. Add it back or remove that COPY instruction.');if(!['index.html','site.css','assets/logo.svg'].includes(src))throw Error('COPY source "'+src+'" is not present in this build context.')}
    copy=true
   }
   if(op==='EXPOSE'){if(!/^\d+(\/tcp|\/udp)?$/.test(arg))throw Error('EXPOSE expects a container port, such as 80.');expose=true}
@@ -62,7 +62,7 @@ function parseAndBuild(tag='dockside-site:v1'){
   const key=previous+'>'+op+'|'+input;
   const hit=!!state.cache[key];layers.push({instruction:line,detail:op==='COPY'?'Context input: '+arg:arg,hit,key});previous=key;
  }
- if(!from)throw Error('Missing FROM instruction.');
+ if(!from)throw Error('Missing FROM instruction.');\n if(!copiedIndex)throw Error('This L5 mission must copy index.html from the build context into the image. Add: COPY index.html .');
  state.lastLayers=layers.map(l=>({instruction:l.instruction,detail:l.detail,hit:l.hit}));
  layers.forEach(l=>state.cache[l.key]=true);
  state.buildCount=(state.buildCount||0)+1;state.built=true;state.tag=tag;
