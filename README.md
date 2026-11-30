@@ -4,11 +4,11 @@ A mobile-first, static learning map and browser-based practice lab for the Docke
 
 ## Start here
 
-Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L9). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
+Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L13). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
 
 ## Run locally
 
-Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, the multi-stage build lab is `multistage.html`, and the persistent-data lab is `storage.html`.
+Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, the multi-stage build lab is `multistage.html`, and the persistent-data lab is `storage.html`, the development mounts lab is `dev-tmpfs.html`, the network labs are `network.html` and `network-modes.html`, and the Compose lab is `compose.html`.
 
 ## GitHub Pages
 
@@ -148,6 +148,19 @@ The repository is configured to publish from the `main` branch root. Every push 
 - State persists locally in the browser
 
 > L12 is an educational simulation, not a Docker daemon. Host-mode support varies by platform (Linux Engine is the baseline; Docker Desktop behavior depends on version). Overlay networking is modeled for a Swarm context and does not create real multi-host connectivity.
+
+
+## Sprint 12 — Describe it once (L13)
+
+- New interactive Compose lab with an editable multi-service YAML example for web, API and database services
+- Lightweight training parser validates the services block, dependency references and self-dependencies; the lab clearly states it is not a complete YAML parser
+- Visual project topology renders service containers, published ports, the project default network and declared named volumes
+- Simulated `docker compose config`, `up -d`, `ps`, `logs`, `stop`, `start` and `down` lifecycle
+- Mission checks one-file service definition, project startup, inspection and teardown
+- Explains project-scoped resources, service-name discovery, named-volume retention, and why `depends_on` alone does not guarantee readiness
+- L13 is linked from the curriculum map and Resume; exercise state persists in browser local storage
+
+> L13 is an educational browser simulation. It does not parse arbitrary Compose YAML, invoke Docker Compose, create containers, networks or volumes, or contact registries. The simplified parser recognizes a focused subset of common Compose fields. Real Compose behavior depends on the Compose specification and runtime configuration.
 
 ## Remaining curriculum work
 
