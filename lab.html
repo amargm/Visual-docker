@@ -109,6 +109,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .container-box.pop-in{animation:containerPop .22s ease-out both}
 .map-name{font:650 17px ui-sans-serif,system-ui;fill:var(--ink)}.map-image{font:14px ui-monospace,monospace;fill:var(--muted)}.map-status{font:14px ui-sans-serif,system-ui;fill:var(--muted)}
 :root[data-theme=light] .workspace-visual>.panel .terminal{background:#101722;border-color:#435064}
+:root[data-theme=light] .btn.primary,:root[data-theme=light] .prompt button{color:#fff}
 :root[data-theme=light] .output{color:#f0f4f8}
 @media(prefers-reduced-motion:reduce){.container-box{animation:none!important}}
 @media(max-width:819px){
@@ -433,7 +434,7 @@ function renderScene(){
  const svg=$('#scene'),group=$('#sceneG'),empty=$('#sceneEmpty');
  if(!list.length){renderedContainerIds=new Set();if(svg)svg.hidden=true;if(empty)empty.hidden=false;if(group)group.innerHTML='';return}
  if(svg)svg.hidden=false;if(empty)empty.hidden=true;
- const cols=Math.min(3,Math.max(1,list.length)),boxW=210,boxH=92,gapX=18,gapY=16,rows=Math.ceil(list.length/cols);
+ const cols=list.length===1?1:list.length<=4?2:3,boxW=cols===1?360:cols===2?300:210,boxH=92,gapX=18,gapY=16,rows=Math.ceil(list.length/cols);
  const totalW=cols*boxW+(cols-1)*gapX,offsetX=(720-totalW)/2,top=26,totalH=top*2+rows*boxH+(rows-1)*gapY,output=[];
  list.forEach((c,i)=>{
   const col=i%cols,row=Math.floor(i/cols),x=offsetX+col*(boxW+gapX),y=top+row*(boxH+gapY),stopped=c.status==='stopped',isNew=!renderedContainerIds.has(c.id);
@@ -452,7 +453,7 @@ function renderWorld(){renderScene();$('#containerCount').textContent=state.cont
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function checks(){const web=state.containers.find(c=>c.name==='web'),site=state.containers.find(c=>c.name==='site'),bounded=state.containers.find(c=>c.name==='bounded');if(current===1)return [!!web,!!web&&web.status==='running'&&web.detached,!!web&&state.evidence.l1PsId===web.id];if(current===2){const id=web?.id;return [!!id&&state.evidence.l2LogsId===id,!!id&&state.evidence.l2ExecId===id,!!id&&state.evidence.l2StoppedId===id&&state.evidence.l2StoppedListedId===id,!!id&&state.evidence.l2StartedId===id&&web.status==='running'];}if(current===3)return [!!site&&site.status==='running',!!site&&site.ports.some(p=>p.host===8080&&p.container===80),!!site&&site.env.APP_MODE==='training'];return [!!bounded&&bounded.status==='running',!!bounded&&bounded.memoryBytes===134217728,!!bounded&&(state.evidence.l4InspectId===bounded.id||state.evidence.l4StatsId===bounded.id)]}
 function check(){
- const lesson=lessons[current-1],arr=checks(),groups=lesson.checks.length>3?[...lesson.checks.slice(0,2),lesson.checks.slice(2).join(' and ')]:lesson.checks;
+ const lesson=lessons[current-1],arr=checks(),compactTail=lesson.checks.slice(3).map(x=>x.replace(/^You /,'').replace(/[.?!]$/,'')),combinedTail=lesson.checks.length>3?lesson.checks[2].replace(/[.?!]$/,'')+(compactTail.length?' and '+compactTail.join(' and '):'')+'.':'',groups=lesson.checks.length>3?[...lesson.checks.slice(0,2),combinedTail]:lesson.checks;
  const indices=lesson.checks.length>3?[[0],[1],Array.from({length:arr.length-2},(_,i)=>i+2)]:arr.map((_,i)=>[i]);
  $('#checklist').innerHTML=groups.map((label,i)=>{const done=indices[i].every(index=>!!arr[index]);return '<div class="check '+(done?'done':'')+'"><i>'+(done?'✓':'')+'</i><span>'+label+'</span></div>'}).join('');
  const complete=arr.every(Boolean),n=arr.filter(Boolean).length;$('#taskCount').textContent=n+' / '+arr.length;$('#nextTask').disabled=!complete;$('#nextTask').textContent=current===4?'Finish':'Next level';
