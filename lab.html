@@ -193,7 +193,7 @@ if(sub==='run'){parseRun(a.slice(2));return}
 if(sub==='ps'){const all=a.slice(2).every(x=>x==='-a'||x==='--all')&&a.length>2;if(a.slice(2).some(x=>!['-a','--all'].includes(x)))throw new Error('Unsupported docker ps option. Try docker ps or docker ps -a.');const list=state.containers.filter(c=>all||c.status==='running');out('CONTAINER ID   IMAGE       STATUS       PORTS        NAMES');list.forEach(c=>out(c.id.slice(0,12)+'   '+c.image+'   '+(c.status==='running'?'Up':'Exited')+'   '+(c.ports.map(p=>p.display).join(',')||'—')+'   '+c.name));if(!list.length)out(all?'No containers.':'No running containers.','muted');if(current===1&&list.some(c=>c.name==='web'&&c.status==='running'))state.evidence.l1Ps=true;if(current===2&&all){const stoppedWeb=state.containers.find(c=>c.name==='web'&&c.status==='stopped');if(stoppedWeb)state.evidence.l2StoppedListedId=stoppedWeb.id;}persist();check();return}
 if(sub==='pull'){
   if(a.length!==3)throw new Error('docker pull requires exactly one image reference.');
-  const image=a[2];if(!/^[\\w][\\w./:-]{0,127}$/.test(image))throw new Error('Invalid image reference.');
+  const image=a[2];if(!/^[\w][\w./:-]{0,127}$/.test(image))throw new Error('Invalid image reference.');
   state.images=Array.isArray(state.images)?state.images:[];
   if(state.images.includes(image)){out('Image is up to date: '+image,'muted');return}
   state.images.push(image);out('Pulling from simulated registry: '+image);out('Status: Downloaded newer image for '+image,'good');persist();return
