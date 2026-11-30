@@ -31,7 +31,7 @@ The repository is configured to publish from the `main` branch root. Every push 
 - L3: port publishing and environment variables
 - L4: memory limits, inspect/stats and container isolation concepts
 - Image lifecycle: simulated `docker pull`, `docker images`, `docker image inspect` and `docker rmi`
-- `docker ps` supports `-a`, quiet IDs (`-q`), full IDs (`--no-trunc`) and `status`, `name` and `ancestor` filters
+- `docker ps` supports `-a`, quiet IDs (`-q`), full IDs (`--no-trunc`) and `status`, `name` and `ancestor` filters, using either `--filter KEY=VALUE` or `--filter=KEY=VALUE` syntax
 - `docker inspect` reports container state, start/finish timestamps, exit code, restart count, port bindings, network details, environment and memory configuration
 - Stop/start/restart and forced removal update persisted lifecycle state; `docker rm -f` models SIGKILL with exit code 137
 - Restart policies are stored and shown as configuration; automatic daemon-driven restarts are not simulated
