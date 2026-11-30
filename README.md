@@ -113,6 +113,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 
 > L9 is a local educational simulation. It does not create host files, invoke Docker, or persist data outside this browser's local storage. The mission focuses on named volumes; bind mounts are introduced for comparison.
 
+
+## Sprint 9 — Development and temporary data (L10)
+
+- Separate interactive lab comparing a host bind mount with a container tmpfs mount
+- Edit a modeled host source file and read the updated content from the running container without rebuilding
+- Write temporary data to tmpfs, restart or stop/start the container, and observe that the tmpfs data is cleared
+- Visual host → bind mount → container flow plus a separate in-memory tmpfs area
+- Simulated `docker run`, `docker exec`, `docker stop`, `docker start`, `docker rm` and `docker inspect`
+- Local browser persistence for the exercise state; L10 is included in curriculum navigation and Resume
+
+> L10 is an educational browser simulation. It does not mount real host paths or allocate real tmpfs memory. tmpfs data is modeled as temporary and cleared on container stop/restart; actual runtime details depend on Docker and host configuration.
+
 ## Remaining curriculum work
 
 Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Capstone lessons are not yet implemented. Their curriculum outlines and checkpoint integrated tasks are visible in the map.
