@@ -127,11 +127,12 @@ function normalizeContainer(raw){
 function normalizeState(raw){
   const base=blankState();
   if(!isPlainObject(raw))return base;
-  const seenIds=new Set(),seenNames=new Set();
+  const seenIds=new Set(),seenNames=new Set(),occupiedHostPorts=new Set();
   const containers=[];
   if(Array.isArray(raw.containers))for(const item of raw.containers.slice(0,1000)){
     const c=normalizeContainer(item);
     if(!c||seenIds.has(c.id)||seenNames.has(c.name))continue;
+    if(c.status==='running')c.ports=c.ports.filter(p=>{if(occupiedHostPorts.has(p.host))return false;occupiedHostPorts.add(p.host);return true});
     seenIds.add(c.id);seenNames.add(c.name);containers.push(c);
   }
   const evidence={};
