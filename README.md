@@ -203,3 +203,14 @@ Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Caps
 - Added `js/lessons/lesson.schema.json` and `LESSON_AUTHORING.md` for authoring and acceptance criteria
 
 > L1 is the first authored lesson and the reusable template. L2–L29 still need their lesson scripts. The engine and labs remain browser-based simulations, not a real Docker daemon. Live browser visual and keyboard QA is still required before calling every acceptance criterion complete.
+
+
+## Learning workspace layout
+
+The learning stage uses three persistent desktop panes:
+
+1. **Docker canvas** — the shared visual scene that explains concepts and reacts to commands.
+2. **Terminal** — the real interactive simulator terminal. Ghost demonstrations appear above it; practice commands are entered and executed here.
+3. **Lab context** — the current explanation, term tags, metaphor limits, hints, prediction choices and instructions.
+
+The three panes collapse into a vertical sequence on narrow screens. The end-of-stage project/mission is a separate view: leaving the learning workspace restores the full lab workspace and its mission brief. The mission is not a fourth learning pane.
