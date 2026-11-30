@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://amargm.github.io/Visual-docker/js/lessons/lesson.schema.json",
+  "title": "Dockside immersive lesson",
+  "type": "object",
+  "required": ["id", "title", "lesson"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "conceptMap": {"type": "object", "additionalProperties": {"type": "string"}},
+    "lesson": {
+      "type": "object",
+      "required": ["hook", "reveal", "watch", "predict", "try", "recall", "concepts"],
+      "properties": {
+        "hook": {
+          "type": "object",
+          "required": ["scene", "caption", "cta"],
+          "properties": {
+            "scene": {"type": "string"},
+            "caption": {"type": "string"},
+            "cta": {"type": "string"}
+          },
+          "additionalProperties": true
+        },
+        "reveal": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "sceneStep", "caption", "termTag", "metaphorBreaks", "goDeeper"],
+            "properties": {
+              "id": {"type": "string"},
+              "sceneStep": {"type": "string"},
+              "caption": {"type": "string"},
+              "termTag": {
+                "type": "object",
+                "required": ["object", "term"],
+                "properties": {"object": {"type": "string"}, "term": {"type": "string"}}
+              },
+              "metaphorBreaks": {"type": "string"},
+              "goDeeper": {"type": "string"},
+              "concept": {"type": "string"},
+              "poke": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "watch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["command", "annotations"],
+            "properties": {
+              "command": {"type": "string"},
+              "annotations": {"type": "array", "items": {"type": "object", "required": ["token", "says"], "properties": {"token": {"type": "string"}, "says": {"type": "string"}}}}
+            }
+          }
+        },
+        "predict": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "prompt", "options", "correctIndex"],
+            "properties": {
+              "id": {"type": "string"},
+              "prompt": {"type": "string"},
+              "options": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["thumb", "label"], "properties": {"thumb": {"type": "string"}, "icon": {"type": "string"}, "label": {"type": "string"}}}},
+              "correctIndex": {"type": "integer", "minimum": 0},
+              "explainWrong": {"type": "object"}
+            }
+          }
+        },
+        "try": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["rung", "instruction", "accept"],
+            "properties": {
+              "rung": {"enum": ["worked", "completion", "free"]},
+              "prefill": {"type": "string"},
+              "template": {"type": "string"},
+              "choices": {"type": "array", "items": {"type": "string"}},
+              "goal": {"type": "string"},
+              "instruction": {"type": "string"},
+              "expected": {"type": "string"},
+              "accept": {"type": "array", "items": {"type": "string"}},
+              "concept": {"type": "string"}
+            }
+          }
+        },
+        "recall": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "prompt", "correct", "options"],
+            "properties": {
+              "type": {"const": "scene-pick"},
+              "prompt": {"type": "string"},
+              "correct": {"type": "string"},
+              "options": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["value", "label"], "properties": {"value": {"type": "string"}, "icon": {"type": "string"}, "label": {"type": "string"}}}}
+            }
+          }
+        },
+        "concepts": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  }
+}
