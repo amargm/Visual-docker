@@ -62,7 +62,8 @@ function parseAndBuild(tag='dockside-site:v1'){
   const key=previous+'>'+op+'|'+input;
   const hit=!!state.cache[key];layers.push({instruction:line,detail:op==='COPY'?'Context input: '+arg:arg,hit,key});previous=key;
  }
- if(!from)throw Error('Missing FROM instruction.');\n if(!copiedIndex)throw Error('This L5 mission must copy index.html from the build context into the image. Add: COPY index.html .');
+ if(!from)throw Error('Missing FROM instruction.');
+ if(!copiedIndex)throw Error('This L5 mission must copy index.html from the build context into the image. Add: COPY index.html .');
  state.lastLayers=layers.map(l=>({instruction:l.instruction,detail:l.detail,hit:l.hit}));
  layers.forEach(l=>state.cache[l.key]=true);
  state.buildCount=(state.buildCount||0)+1;state.built=true;state.tag=tag;
