@@ -44,7 +44,7 @@ function render(){
 function parseAndBuild(tag='dockside-site:v1'){
  const lines=$('#dockerfile').value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));
  if(!lines.length||!/^FROM\s+\S+/i.test(lines[0]))throw Error('A Dockerfile must start with a valid FROM instruction.');
- const layers=[];let from=false,previous='BASE',workdir=false,copy=false,expose=false,cmd=false;
+ const layers=[];let from=false,previous='BASE';
  for(let i=0;i<lines.length;i++){
   const line=lines[i],m=line.match(/^(FROM|WORKDIR|COPY|EXPOSE|CMD)\s+(.+)$/i);
   if(!m)throw Error('Line '+(i+1)+': unsupported or malformed instruction. This lab models FROM, WORKDIR, COPY, EXPOSE and CMD.');
@@ -65,7 +65,7 @@ function parseAndBuild(tag='dockside-site:v1'){
  if(!from)throw Error('Missing FROM instruction.');
  state.lastLayers=layers.map(l=>({instruction:l.instruction,detail:l.detail,hit:l.hit}));
  layers.forEach(l=>state.cache[l.key]=true);
- state.built=true;state.tag=tag;
+ state.buildCount=(state.buildCount||0)+1;state.built=true;state.tag=tag;
  if(layers.some(l=>l.hit))out('Build reused '+layers.filter(l=>l.hit).length+' cached layer(s).','good');
  else out('No matching cache entries. All '+layers.length+' layers were built.','muted');
  out('Successfully built simulated image '+tag+'.','good');
