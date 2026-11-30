@@ -266,8 +266,29 @@ if(sub==='stop'){if(c.status==='stopped')throw new Error('Container '+c.name+' i
 if(sub==='start'){if(c.status==='running')throw new Error('Container '+c.name+' is already running.');assertHostPortsAvailable(c);c.status='running';c.logs.push('Container started.');out(c.name,'good');if(current===2&&c.name==='web')state.evidence.l2StartedId=c.id;renderWorld();persist();check();return}
 if(sub==='restart'){assertHostPortsAvailable(c);c.status='running';c.logs.push('Container restarted.');out(c.name,'good');renderWorld();persist();return}
 if(sub==='rm'){if(c.status==='running'&&!force)throw new Error('Cannot remove a running container. Stop it first or use docker rm -f.');state.containers=state.containers.filter(x=>x!==c);out(c.name,'good');renderWorld();persist();return}
-if(sub==='inspect'){if(a.length>3)throw new Error('This lab supports docker inspect CONTAINER only.');out(JSON.stringify({Id:c.id,Name:'/'+c.name,Image:c.image,State:{Status:c.status,Running:c.status==='running'},NetworkSettings:{Ports:c.ports.map(p=>({HostPort:String(p.host),ContainerPort:String(p.container)}))},Config:{Env:Object.entries(c.env).map(([k,v])=>k+'='+v)},HostConfig:{Memory:c.memoryBytes,RestartPolicy:{Name:c.restart}}},null,2),'muted');if(current===4&&c.name==='bounded')state.evidence.l4InspectId=c.id;persist();check();return}
-if(sub==='stats'){if(c.status!=='running')throw new Error('Container is not running. docker stats only reports live resource usage for running containers.');out('CONTAINER   CPU %   MEM USAGE / LIMIT');out(c.name+'        0.2%    4 MiB / '+(c.memory||'unlimited'),'good');if(current===4&&c.name==='bounded')state.evidence.l4StatsId=c.id;persist();check();return}
+if(sub==='inspect'){
+  if(a.length>3)throw new Error('This lab supports docker inspect CONTAINER only.');
+  const bindings={};for(const p of c.ports){const key=p.container+'/tcp';(bindings[key]||(bindings[key]=[])).push({HostIp:'0.0.0.0',HostPort:String(p.host)})}
+  const inspection={Id:c.id,Created:c.created,Path:'/simulated-entrypoint',Args:[],State:{Status:c.status,Running:c.status==='running',Paused:false,Restarting:false,OOMKilled:false,Dead:false,Pid:0,ExitCode:c.status==='running'?0:0,Error:'',StartedAt:c.status==='running'?c.created:'',FinishedAt:c.status==='stopped'?c.created:''},Image:'sha256:simulated-'+c.image.replace(/[^a-zA-Z0-9]/g,'').slice(0,32),Name:'/'+c.name,RestartCount:0,Config:{Hostname:c.id.slice(0,12),Image:c.image,Env:Object.entries(c.env).map(([k,v])=>k+'='+v),Cmd:null,Labels:{'io.dockside.simulator':'true'}},HostConfig:{Binds:[],NetworkMode:'bridge',PortBindings:bindings,Memory:c.memoryBytes,RestartPolicy:{Name:c.restart,MaximumRetryCount:0}},NetworkSettings:{Ports:Object.fromEntries(c.ports.map(p=>[p.container+'/tcp',[{HostIp:'0.0.0.0',HostPort:String(p.host)}]])),Networks:{bridge:{NetworkID:'simulated-bridge',IPAddress:'172.17.0.'+(10+(Number(c.id.slice(0,3))||1)),Gateway:'172.17.0.1'}}}};
+  out(JSON.stringify(inspection,null,2),'muted');if(current===4&&c.name==='bounded')state.evidence.l4InspectId=c.id;persist();check();return
+}
+if(sub==='stats'){
+  const args=a.slice(2);let noStream=false,targets=[];
+  for(let i=0;i<args.length;i++){if(args[i]==='--no-stream')noStream=true;else if(args[i].startsWith('-'))throw new Error('Unsupported docker stats option: '+args[i]+'. Supported: --no-stream.');else targets.push(args[i])}
+  const selected=targets.length?targets.map(n=>{const found=byName(n);if(!found)throw new Error('No such container: '+n);return found}):state.containers.filter(x=>x.status==='running');
+  if(selected.some(x=>x.status!=='running'))throw new Error('Container is not running. docker stats only reports live resource usage for running containers.');
+  if(!selected.length){out('No running containers.','muted');return}
+  out('CONTAINER   CPU %   MEM USAGE / LIMIT   MEM %   NET I/O   BLOCK I/O   PIDS');
+  selected.forEach(x=>{
+    const used=Math.min(x.memoryBytes||Infinity,4*1048576+x.ports.length*524288+Object.keys(x.env).length*262144);
+    const limit=x.memoryBytes?x.memoryBytes:0,mem=used>=1048576?(used/1048576).toFixed(1)+'MiB':Math.round(used/1024)+'KiB',lim=limit?(limit/1048576).toFixed(limit%1048576?1:0)+'MiB':'unlimited';
+    const cpu=(0.1+(x.logs.length%5)*0.1).toFixed(1)+'%';const pct=limit?(used/limit*100).toFixed(1)+'%':'—';
+    out(x.name+'   '+cpu+'   '+mem+' / '+lim+'   '+pct+'   0B / 0B   0B / 0B   1');
+    if(current===4&&x.name==='bounded')state.evidence.l4StatsId=x.id;
+  });
+  if(!noStream)out('Note: values are deterministic simulated estimates, not live host measurements.','muted');
+  persist();check();return
+}
 }catch(err){out(err.message||'Command failed.','bad')}}
 
 /* ---------------- live isometric host scene ---------------- */
