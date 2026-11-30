@@ -5,6 +5,20 @@
 :root{color-scheme:dark;--bg:#090d16;--panel:#111b2b;--panel2:#162236;--ink:#edf3fc;--muted:#9aabc2;--dim:#647790;--line:#26364c;--accent:#ff7955;--teal:#4bd4b4;--amber:#f3bd59}
 :root[data-theme=light]{color-scheme:light;--bg:#edf1f6;--panel:#fff;--panel2:#f7f9fc;--ink:#142238;--muted:#53677f;--dim:#788ba2;--line:#dbe3ed;--accent:#d9512d;--teal:#078e75;--amber:#a76b08}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,sans-serif}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topin{height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:850;text-decoration:none;color:var(--ink)}.brand span{color:var(--accent)}.actions,.row{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 13px;font-weight:750;font-size:11px;text-decoration:none}.btn.primary{background:var(--accent);color:#25120d;border-color:transparent}.btn:hover{border-color:var(--accent)}main{padding:30px 0 60px}.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.03;letter-spacing:-.055em;margin:10px 0}.hero p{color:var(--muted);max-width:720px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}.head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.head b{font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:10px}.diagram{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px}.stages{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px;align-items:stretch}.stage{border:1px solid var(--line);border-radius:13px;padding:13px;background:var(--panel);min-width:0}.stage h3{font-size:12px;margin:0 0 5px}.stage small{font-size:10px;color:var(--muted)}.artifact{display:flex;gap:8px;align-items:center;border:1px dashed var(--teal);border-radius:9px;padding:9px;margin-top:10px;font:10px ui-monospace,monospace;color:var(--teal)}.arrow{text-align:center;align-self:center;color:var(--accent);font-size:25px}.bars{display:grid;gap:9px;margin-top:15px}.barrow{display:grid;grid-template-columns:105px 1fr 62px;align-items:center;gap:9px;font-size:10px}.track{height:13px;background:var(--line);border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--amber);width:100%;transition:width .3s}.fill.good{background:var(--teal)}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}.editor{width:100%;min-height:300px;resize:vertical;background:#060a11;color:#dbe8f7;border:1px solid #26364c;border-radius:12px;padding:14px;font:11px/1.8 ui-monospace,monospace;outline:none}.editor:focus{border-color:var(--accent)}.row{margin-top:10px}.row .btn{flex:1}.task{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}.task b{font-size:12px}.task p{font-size:11px;color:var(--muted);margin:5px 0 0}.list{display:grid;gap:8px}.item{display:grid;grid-template-columns:25px 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel2)}.num{width:24px;height:24px;border-radius:8px;background:var(--panel);display:grid;place-items:center;font:10px ui-monospace,monospace;color:var(--muted)}.item b{font-size:10px;overflow-wrap:anywhere}.item small{display:block;color:var(--dim);font-size:9px}.state{font-size:9px;font-weight:850;color:var(--teal)}.state.warn{color:var(--amber)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}.metric small{display:block;color:var(--dim);font-size:9px;text-transform:uppercase;letter-spacing:.1em}.metric b{font:13px ui-monospace,monospace}.steps{display:grid;gap:8px;margin-top:10px}.step{display:flex;gap:9px;align-items:start;font-size:11px;color:var(--muted)}.dot{width:18px;height:18px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;font-size:10px}.step.done{color:var(--teal)}.step.done .dot{background:var(--teal);color:#05251e;border-color:var(--teal)}.terminal{background:#060a11;border:1px solid #26364c;border-radius:13px;overflow:hidden;color:#dbe8f7}.termhead{padding:9px 12px;background:#111b2b;color:#9aabc2;display:flex;justify-content:space-between;font-size:10px}.output{height:145px;overflow:auto;padding:12px;font:11px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.line{margin-bottom:4px}.cmd{color:#ffb18c}.goodtext{color:#73e0c4}.bad{color:#ff8f8f}.prompt{display:flex;gap:8px;padding:10px;border-top:1px solid #26364c}.prompt input{flex:1;min-width:0;background:transparent;border:0;color:#fff;outline:0;font:12px ui-monospace,monospace}.prompt button{background:#ff7955;color:#25120d;border:0;border-radius:8px;padding:7px 12px;font-weight:800}.hint,.note{font-size:10px;color:var(--dim)}.note{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}@media(max-width:760px){.grid,.stages{grid-template-columns:1fr}.arrow{transform:rotate(90deg);line-height:18px}.barrow{grid-template-columns:85px 1fr 55px}}@media(max-width:430px){.wrap{width:calc(100% - 22px)}.panel{padding:13px}.topin{height:56px}.actions .btn{padding:8px 10px}}
+
+/* Dockside desktop learning workspace: keep the live visual beside the working controls. */
+.desktop-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:16px;align-items:start;margin-top:14px}
+.workspace-visual,.workspace-tools{min-width:0}
+.workspace-visual{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.workspace-visual>.panel,.workspace-visual>section{margin-top:0;margin-bottom:0}
+.workspace-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.workspace-tools>.panel,.workspace-tools>section,.workspace-tools>aside{margin-top:0;margin-bottom:0}
+.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.desktop-split-layout{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);align-items:start}
+.desktop-split-layout>section:first-child{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:1080px){.desktop-workspace{grid-template-columns:minmax(0,1fr)}.workspace-visual,.desktop-split-layout>section:first-child{position:static;max-height:none;overflow:visible}.workspace-tools>.grid,.workspace-tools>.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.desktop-workspace{gap:10px;margin-top:10px}}
+
 </style></head>
 <body><header class="top"><div class="wrap topin"><a class="brand" href="index.html">◆ Dock<span>side</span> <small style="font-size:9px;color:var(--dim)">/ IMAGE LAB · L8</small></a><div class="actions"><button class="btn" id="theme">Light theme</button><a class="btn" href="index.html">← Landscape</a></div></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow">Interactive build lab · L8</div><h1>Build with tools.<br><span style="color:var(--accent)">Ship only what runs.</span></h1><p>A build environment needs compilers, package managers and source files. Your production image usually does not. Multi-stage builds let you use one stage to create artifacts and copy only selected outputs into a separate runtime stage.</p></section>
@@ -59,4 +73,32 @@ function command(raw){if(!raw.trim())return;const a=raw.trim().split(/\s+/);out(
 function reset(){state={theme:state.theme,built:false,mode:'',tag:'dockside-service:v1',history:[]};$('#dockerfile').value=multi;$('#output').innerHTML='';out('Lab reset.','goodtext');save();render()}
 $('#multiPreset').onclick=()=>{$('#dockerfile').value=multi};$('#singlePreset').onclick=()=>{$('#dockerfile').value=single};$('#build').onclick=()=>{try{build('dockside-service:v1')}catch(e){out('Error: '+e.message,'bad')}};$('#reset').onclick=reset;$('#form').onsubmit=e=>{e.preventDefault();const v=$('#command').value;$('#command').value='';command(v)};$('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();render()};
 try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object'&&!Array.isArray(old))state={...state,...old}}catch(e){}$('#dockerfile').value=state.editor||multi;render();if(state.built)out('Restored saved L8 state.','goodtext');
-</script></body></html>
+</script>
+<script>
+(function(){
+ const main=document.querySelector('main.wrap,main');
+ if(!main)return;
+ const layout=main.querySelector(':scope > .layout');
+ if(layout){layout.classList.add('desktop-split-layout');return;}
+ if(main.querySelector(':scope > .desktop-workspace'))return;
+ const hero=main.querySelector(':scope > .hero');
+ const candidates=Array.from(main.children).filter(el=>el!==hero&&!el.classList.contains('warm-card'));
+ if(!candidates.length)return;
+ let visual=candidates.find(el=>el.matches('.scene-panel,.visual'));
+ if(!visual)visual=candidates.find(el=>el.querySelector('.diagram,.flow,.world,.modes,.scene-stage'));
+ if(!visual)visual=candidates.find(el=>el.matches('.panel,section,aside'));
+ if(!visual)return;
+ const workspace=document.createElement('div');
+ workspace.className='desktop-workspace';
+ const visualCol=document.createElement('div');
+ visualCol.className='workspace-visual';
+ const toolsCol=document.createElement('div');
+ toolsCol.className='workspace-tools';
+ main.insertBefore(workspace,hero?hero.nextSibling:candidates[0]);
+ workspace.append(visualCol,toolsCol);
+ visualCol.appendChild(visual);
+ candidates.filter(el=>el!==visual).forEach(el=>toolsCol.appendChild(el));
+})();
+</script>
+
+</body></html>
