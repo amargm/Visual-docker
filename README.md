@@ -30,10 +30,12 @@ The repository is configured to publish from the `main` branch root. Every push 
 - L2: logs, exec, stop, start and container lifecycle
 - L3: port publishing and environment variables
 - L4: memory limits, inspect/stats and container isolation concepts
+- Image lifecycle: simulated `docker pull`, `docker images`, `docker image inspect` and `docker rmi`
+- Container start/restart enforce host-port conflicts; cached images remain after containers are removed
 - Guided missions, hints, command examples, live container inspector and completion checks
 - Direct links from L1–L4 in the curriculum map to the matching lab level
 
-> The lab is an educational simulator, not a Docker daemon. It does not pull images, create real containers, or consume host resources.
+ > The lab is an educational simulator, not a Docker daemon. Image pulls and container operations are simulated locally; it does not contact registries, create real containers, or consume host resources.
 
 ## Sprint 3 — Learning entry, spaced review and checkpoints
 
