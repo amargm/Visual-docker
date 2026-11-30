@@ -4,11 +4,11 @@ A mobile-first, static learning map and browser-based practice lab for the Docke
 
 ## Start here
 
-Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L13). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
+Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L15). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
 
 ## Run locally
 
-Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, the multi-stage build lab is `multistage.html`, and the persistent-data lab is `storage.html`, the development mounts lab is `dev-tmpfs.html`, the network labs are `network.html` and `network-modes.html`, and the Compose lab is `compose.html`.
+Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`, the multi-stage build lab is `multistage.html`, and the persistent-data lab is `storage.html`, the development mounts lab is `dev-tmpfs.html`, the network labs are `network.html` and `network-modes.html`, and the Compose lab is `compose.html`, the startup configuration lab is `order-config.html`, and the container security lab is `security.html`.
 
 ## GitHub Pages
 
@@ -178,3 +178,15 @@ The repository is configured to publish from the `main` branch root. Every push 
 ## Remaining curriculum work
 
 Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Capstone lessons are not yet implemented. Their curriculum outlines and checkpoint integrated tasks are visible in the map.
+
+
+## Sprint 14 — Safe to ship? (L15)
+
+- New interactive container security lab: `security.html`
+- Visualizes the application process, container isolation controls and shared host-kernel boundary
+- Interactive runtime hardening controls for non-root identity, Linux capabilities, read-only root filesystem, no-new-privileges and seccomp
+- Generates an illustrative `docker run` command from the selected settings
+- Five-check hardening mission with local progress persistence
+- L15 is linked from the curriculum map and Resume
+
+> L15 is an educational browser simulation. It does not run Docker, inspect the host, scan images or enforce kernel controls. The checks are a focused learning baseline, not a production security certification. Validate required capabilities, writable paths, seccomp behavior and runtime policy against the actual workload.
