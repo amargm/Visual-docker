@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d16">
+<title>L13 · Describe it once — Dockside</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111b2b;--panel2:#162236;--ink:#edf3fc;--muted:#9aabc2;--dim:#647790;--line:#26364c;--accent:#ff7955;--teal:#4bd4b4;--amber:#f3bd59;--blue:#86aaff}
+:root[data-theme=light]{color-scheme:light;--bg:#edf1f6;--panel:#fff;--panel2:#f7f9fc;--ink:#142238;--muted:#53677f;--dim:#788ba2;--line:#dbe3ed;--accent:#d9512d;--teal:#078e75;--amber:#a76b08;--blue:#4269c4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,textarea{font:inherit;color:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.topin{height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:-.04em;text-decoration:none}.brand small{display:block;color:var(--dim);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.actions{display:flex;gap:7px}.btn{border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:8px 13px;font-size:11px;font-weight:750}.btn:hover{border-color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:#24110c}.hero{padding:28px 0 20px}.eyebrow{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.04;letter-spacing:-.055em;margin:9px 0}.hero p{color:var(--muted);max-width:760px;margin:0}.progress{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.tag{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:10px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.8fr);gap:15px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;min-width:0}.panel h2{font-size:16px;margin:0 0 4px;letter-spacing:-.025em}.sub{color:var(--dim);font-size:11px;margin:0 0 13px}.editor{width:100%;min-height:290px;resize:vertical;background:#080d16;color:#d8e7ff;border:1px solid #31435c;border-radius:12px;padding:14px;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.editor:focus{outline:2px solid var(--blue);outline-offset:2px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hint{font-size:10px;color:var(--dim);margin-top:9px}.validation{font-size:11px;margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--panel2);color:var(--muted)}.validation.good{border:1px solid color-mix(in srgb,var(--teal) 50%,var(--line));color:var(--teal)}.validation.bad{border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--accent)}
+.diagram{display:grid;gap:12px}.project{border:1px dashed var(--accent);border-radius:14px;padding:12px;background:color-mix(in srgb,var(--accent) 7%,var(--panel))}.project-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.project-head b{font-size:12px}.state{font-size:9px;border-radius:99px;padding:4px 8px;background:var(--panel2);color:var(--dim)}.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.service{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px;min-width:0;transition:.2s}.service.running{border-color:var(--teal);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal) 22%,transparent)}.service .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-right:5px}.service.running .dot{background:var(--teal);box-shadow:0 0 10px var(--teal)}.service b{font-size:12px}.service small{display:block;color:var(--dim);font-size:9px;overflow-wrap:anywhere;margin-top:5px}.service .port{color:var(--blue)}.network{margin-top:10px;border:1px dashed var(--blue);border-radius:12px;padding:9px;text-align:center;color:var(--blue);font-size:10px}.volume{margin-top:8px;border:1px dashed var(--amber);border-radius:10px;padding:8px;color:var(--amber);font-size:10px}.arrows{display:flex;justify-content:center;gap:10px;color:var(--dim);font-size:10px;margin-top:8px}.dep{font-size:9px;color:var(--amber);margin-top:6px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.controls .btn{border-radius:10px;padding:10px 7px}.log{background:#080d16;color:#c4d4ea;border:1px solid #26364c;border-radius:12px;padding:11px;min-height:110px;max-height:210px;overflow:auto;font:10px/1.7 ui-monospace,monospace;white-space:pre-wrap}.mission{display:grid;gap:8px}.check{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--panel2);font-size:11px}.check span{color:var(--dim)}.check.done{border-color:var(--teal)}.check.done span{color:var(--teal)}.check b{display:block}.note{border-left:3px solid var(--amber);padding:10px 12px;background:color-mix(in srgb,var(--amber) 8%,var(--panel));border-radius:0 10px 10px 0;color:var(--muted);font-size:11px;margin-top:12px}.footer{color:var(--dim);font-size:10px;padding:10px 0 30px}.muted{color:var(--dim)}@media(max-width:850px){.layout{grid-template-columns:1fr}.services{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.wrap{width:calc(100% - 22px)}.panel{padding:13px}.services{grid-template-columns:1fr}.service{display:grid;grid-template-columns:1fr auto;align-items:center}.service small{grid-column:1/-1}.controls{grid-template-columns:repeat(2,1fr)}.topin{height:56px}.hero{padding-top:20px}.actions .btn{padding:7px 9px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="index.html">◆ Dockside<small>Docker · Kubernetes</small></a><div class="actions"><a class="btn" href="index.html">← Curriculum</a><button class="btn" id="theme">Light theme</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">L13 · Assemble and harden</div><h1>Describe it once.</h1><p>Three separate <code>docker run</code> commands are easy to drift apart. Put the application model in one Compose file, then let Compose create and manage the project resources together.</p><div class="progress"><span class="tag">F1 · Compose model</span><span class="tag">F2 · Compose lifecycle</span><span class="tag">Prerequisite: L12 networking</span><span class="tag">Browser simulation</span></div></section>
+<div class="layout">
+<section>
+<div class="panel"><h2>1 · Edit the Compose file</h2><p class="sub">Change services, ports, dependencies or mounts. Apply it to update the topology model.</p>
+<textarea class="editor" id="yaml" spellcheck="false" aria-label="Compose YAML editor">services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+  api:
+    image: example/api:1.0
+    environment:
+      APP_MODE: production
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:</textarea>
+<div class="row"><button class="btn primary" id="apply">Apply compose model</button><button class="btn" id="resetYaml">Reset example</button></div><div id="validation" class="validation">Example file loaded. Apply to validate and render the project.</div>
+<p class="hint">This training editor recognizes common service names, image, ports, depends_on and named-volume declarations. It is not a full YAML parser.</p></div>
+<div class="panel"><h2>2 · Compose lifecycle</h2><p class="sub">Run project-level commands and watch the resources change together.</p>
+<div class="row"><button class="btn primary" id="up">docker compose up -d</button><button class="btn" id="ps">docker compose ps</button><button class="btn" id="logs">docker compose logs</button><button class="btn" id="stop">docker compose stop</button><button class="btn" id="start">docker compose start</button><button class="btn" id="down">docker compose down</button></div>
+<div class="note"><b>Important:</b> <code>depends_on</code> controls dependency/start ordering. By itself, it does not mean the dependency is healthy or ready to accept requests. Healthchecks and a readiness strategy are separate concerns.</div></div>
+<div class="panel"><h2>3 · Command output</h2><p class="sub">A simplified terminal transcript from this simulated project.</p><div class="log" id="terminal" aria-live="polite">$ Compose lab ready. Apply the model, then run docker compose up -d.</div></div>
+</section>
+<aside>
+<div class="panel"><h2>Live project topology</h2><p class="sub">Compose project → service containers → project network and volumes.</p>
+<div class="diagram"><div class="project"><div class="project-head"><b id="projectName">dockside</b><span class="state" id="projectState">Not started</span></div><div class="services" id="services"></div><div class="network" id="network">dockside_default · project network (created on up)</div><div class="volume" id="volumes">Named volumes: db-data (created on up)</div></div></div>
+<div class="controls"><button class="btn" id="recreate">Recreate project</button><button class="btn" id="removeOrphans">Show project scope</button><button class="btn" id="clear">Clear saved lab</button></div>
+</div>
+<div class="panel"><h2>Mission · One application, one definition</h2><p class="sub">Complete each step to check that you understand the project model.</p><div class="mission" id="mission"></div><div class="progress" style="justify-content:space-between"><span class="tag" id="score">0 / 4 complete</span><span class="tag" id="status">Keep going</span></div></div>
+<div class="panel"><h2>What Compose actually manages</h2>
+<div class="check"><span>01</span><div><b>Services</b>Reusable definitions for containers, image/build settings, ports and environment.</div></div>
+<div class="check"><span>02</span><div><b>Project network</b>Compose normally creates a project-scoped default network; services can reach each other by service name.</div></div>
+<div class="check"><span>03</span><div><b>Named volumes</b>Project resources are created and managed together, but named-volume data can outlive containers.</div></div>
+<div class="check"><span>04</span><div><b>Project scope</b>Project name prefixes generated resource names; separate projects can run independently.</div></div>
+</div>
+</aside>
+</div>
+<footer class="footer">Dockside L13 · Local browser state only. No Docker daemon, real containers, networks, images or host volumes are created.</footer>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),KEY='dockside-compose-l13-v1',CUR='dockside-curriculum-v2';
+const sample=$('#yaml').value;
+let model={services:[],volumes:[],valid:false},running=false,stopped=false,mission={edit:false,up:false,inspect:false,down:false},logs=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify({yaml:$('#yaml').value,model,running,stopped,mission,logs:logs.slice(-35)}));const c=JSON.parse(localStorage.getItem(CUR)||'{}');c.currentLevel=13;localStorage.setItem(CUR,JSON.stringify(c))}catch(e){}}
+function lineBlock(text,key){const re=new RegExp('^  '+key+':\\\\s*$','m'),m=re.exec(text);if(!m)return '';const start=m.index+m[0].length,tail=text.slice(start),next=tail.search(/^  [A-Za-z0-9_-]+:\\s*$/m);return (next<0?tail:tail.slice(0,next))}
+function parse(){
+ const text=$('#yaml').value,block=lineBlock(text,'services'),names=[...block.matchAll(/^  ([A-Za-z0-9_-]+):\\s*$/gm)].map(x=>x[1]),services=[];
+ for(const name of names){const idx=block.search(new RegExp('^  '+name+':\\\\s*$','m')),tail=block.slice(idx+name.length+4),next=tail.search(/^  [A-Za-z0-9_-]+:\\s*$/m),part=next<0?tail:tail.slice(0,next);const image=(part.match(/^    image:\\s*([^\\n#]+)/m)||[])[1]?.trim()||'(build or image not specified)';const ports=[...part.matchAll(/^\\s+-\\s*["']?([0-9]+:[0-9]+)["']?\\s*$/gm)].map(x=>x[1]);const deps=[...part.matchAll(/^\\s+-\\s*([A-Za-z0-9_-]+)\\s*$/gm)].map(x=>x[1]);services.push({name,image,ports,deps})}
+ const volumeBlock=lineBlock(text,'volumes'),volumes=[...volumeBlock.matchAll(/^  ([A-Za-z0-9_-]+):\\s*$/gm)].map(x=>x[1]);
+ const errors=[];if(!/^services:\\s*$/m.test(text))errors.push('Add a top-level services: key.');if(!services.length)errors.push('Define at least one service under services:.');if(services.some(s=>s.deps.some(d=>!names.includes(d))))errors.push('A depends_on entry refers to a service that is not defined.');if(services.some(s=>s.deps.includes(s.name)))errors.push('A service cannot depend on itself in this model.');
+ model={services,volumes,valid:!errors.length,errors};return errors;
+}
+function render(){
+ const host=$('#services');host.innerHTML='';
+ model.services.forEach(s=>{const el=document.createElement('div');el.className='service'+(running?' running':'');const port=s.ports.length?' · '+s.ports.join(', '):'';el.innerHTML='<div><span class="dot"></span><b></b></div><small></small><small class="port"></small><div class="dep"></div>';el.querySelector('b').textContent=s.name;el.querySelectorAll('small')[0].textContent=s.image;el.querySelector('.port').textContent=s.ports.length?'Host → container: '+s.ports.join(', '):'No published port';el.querySelector('.dep').textContent=s.deps.length?'depends_on → '+s.deps.join(', '):'';host.append(el)});
+ $('#projectState').textContent=running?'Running':stopped?'Stopped':'Not started';$('#network').textContent=running||stopped?'dockside_default · project network':'dockside_default · created on up';$('#volumes').textContent='Named volumes: '+(model.volumes.length?model.volumes.join(', '):'none declared')+(running||stopped?' · project resources':' · created on up');
+ const items=[['edit','Define at least two services in one Compose file',model.services.length>=2],['up','Start the project with docker compose up -d',mission.up],['inspect','Inspect all services with docker compose ps or logs',mission.inspect],['down','Stop and remove project containers/network with docker compose down',mission.down]];
+ $('#mission').innerHTML='';items.forEach(([key,label,done])=>{const d=document.createElement('div');d.className='check'+(done?' done':'');d.innerHTML='<span>'+(done?'✓':'○')+'</span><div><b></b></div>';d.querySelector('b').textContent=label;$('#mission').append(d)});
+ const score=items.filter(x=>x[2]).length;$('#score').textContent=score+' / 4 complete';$('#status').textContent=score===4?'Mission complete':score>=2?'Good progress':'Keep going';
+}
+function log(s){logs.push(s);$('#terminal').textContent=logs.slice(-16).join('\\n');$('#terminal').scrollTop=$('#terminal').scrollHeight;save()}
+function apply(){const errors=parse();$('#validation').className='validation '+(errors.length?'bad':'good');$('#validation').textContent=errors.length?errors.join(' '):'Valid for this lab model · '+model.services.length+' services · '+model.volumes.length+' named volumes.';if(!errors.length){mission.edit=model.services.length>=2;log('$ docker compose config\\n✓ Compose model accepted by the training parser.');}else log('$ docker compose config\\n✗ '+errors.join(' '));render();save()}
+function up(){if(!model.valid){apply();if(!model.valid)return}running=true;stopped=false;mission.up=true;log('$ docker compose up -d\\n[+] Creating network dockside_default\\n[+] Creating '+model.services.length+' service container(s)\\n[+] Project started (simulated)');render();save()}
+function inspect(){mission.inspect=true;log('$ docker compose ps\\n'+model.services.map(s=>(running?'running':stopped?'exited':'not created').padEnd(12)+' '+s.name+'  '+s.image).join('\\n'));render();save()}
+function down(){running=false;stopped=false;mission.down=true;log('$ docker compose down\\n[+] Removing project containers\\n[+] Removing project network\\nNamed volumes are retained unless --volumes is supplied.');render();save()}
+$('#apply').onclick=apply;$('#up').onclick=up;$('#ps').onclick=inspect;$('#logs').onclick=()=>{mission.inspect=true;log('$ docker compose logs\\n'+model.services.map(s=>s.name+' | simulated service log stream').join('\\n'));render();save()};$('#stop').onclick=()=>{if(!running){log('$ docker compose stop\\nNo running project containers.');return}running=false;stopped=true;log('$ docker compose stop\\nStopped all project service containers.');render();save()};$('#start').onclick=()=>{if(!stopped){log('$ docker compose start\\nNo stopped project containers to start.');return}running=true;stopped=false;log('$ docker compose start\\nStarted existing project containers.');render();save()};$('#down').onclick=down;$('#resetYaml').onclick=()=>{$('#yaml').value=sample;apply()};$('#recreate').onclick=()=>{if(!model.valid)apply();if(model.valid){down();up();log('Recreated the modeled project from the current file.')}};$('#removeOrphans').onclick=()=>log('$ docker compose ls\\nProject: dockside\\nScope: dockside_default network, service containers, declared named volumes.');$('#clear').onclick=()=>{if(!confirm('Clear this lab progress on this device?'))return;localStorage.removeItem(KEY);$('#yaml').value=sample;model={services:[],volumes:[],valid:false};running=false;stopped=false;mission={edit:false,up:false,inspect:false,down:false};logs=[];$('#terminal').textContent='$ Lab reset.';apply()};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){$('#yaml').value=s.yaml||sample;model=s.model||model;running=!!s.running;stopped=!!s.stopped;mission=Object.assign(mission,s.mission||{});logs=Array.isArray(s.logs)?s.logs:[];$('#terminal').textContent=logs.slice(-16).join('\\n')||'$ Restored saved lab.'}else parse()}catch(e){parse()}
+render();$('#theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';$('#theme').textContent=d.dataset.theme==='dark'?'Light theme':'Dark theme'};$('#theme').textContent='Light theme';
+})();
+</script></body></html>
