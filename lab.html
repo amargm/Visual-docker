@@ -188,9 +188,33 @@ const c={id:String(state.nextId).padStart(3,'0')+'a1b2c3d4e5f6',name,image,statu
 state.nextId++;state.containers.push(c);state.images=Array.isArray(state.images)?state.images:[];if(!state.images.includes(image))state.images.push(image);out('Simulated container created: '+c.id.slice(0,12),'good');out('NAME       IMAGE       STATUS       PORTS');out(c.name.padEnd(11)+c.image.padEnd(12)+'Up          '+(ports.map(p=>p).join(', ')||'—'));renderWorld();persist()}
 function requireContainer(sub,name){if(!name)throw new Error('docker '+sub+' requires a container name or ID.');const c=byName(name);if(!c)throw new Error('No such container: '+name);return c}
 function assertHostPortsAvailable(container){for(const p of container.ports){const owner=state.containers.find(other=>other!==container&&other.status==='running'&&other.ports.some(bound=>bound.host===p.host));if(owner)throw new Error('Cannot start '+container.name+': host port '+p.host+' is already allocated by running container '+owner.name+'. Stop or reconfigure the other container first.')}}
-function execute(raw){const cmd=raw.trim();if(!cmd)return;promptLine(cmd);try{const a=tokenize(cmd);if(a[0]!=='docker')throw new Error('This lab accepts docker CLI commands. Try "docker help".');const sub=a[1];if(!sub||sub==='help'){out('Supported commands: run, ps, logs, exec, stop, start, restart, rm, inspect, stats, images, version');out('Options modeled: run -d --name -p -e --memory --restart; ps -a; rm -f.','muted');return}
+function execute(raw){const cmd=raw.trim();if(!cmd)return;promptLine(cmd);try{const a=tokenize(cmd);if(a[0]!=='docker')throw new Error('This lab accepts docker CLI commands. Try "docker help".');const sub=a[1];if(!sub||sub==='help'){out('Supported commands: run, ps, logs, exec, stop, start, restart, rm, inspect, stats, images, pull, rmi, image inspect, version');out('Options modeled: run -d --name -p -e --memory --restart; ps -a; rm -f; pull; rmi; image inspect.','muted');return}
 if(sub==='run'){parseRun(a.slice(2));return}
 if(sub==='ps'){const all=a.slice(2).every(x=>x==='-a'||x==='--all')&&a.length>2;if(a.slice(2).some(x=>!['-a','--all'].includes(x)))throw new Error('Unsupported docker ps option. Try docker ps or docker ps -a.');const list=state.containers.filter(c=>all||c.status==='running');out('CONTAINER ID   IMAGE       STATUS       PORTS        NAMES');list.forEach(c=>out(c.id.slice(0,12)+'   '+c.image+'   '+(c.status==='running'?'Up':'Exited')+'   '+(c.ports.map(p=>p.display).join(',')||'—')+'   '+c.name));if(!list.length)out(all?'No containers.':'No running containers.','muted');if(current===1&&list.some(c=>c.name==='web'&&c.status==='running'))state.evidence.l1Ps=true;if(current===2&&all){const stoppedWeb=state.containers.find(c=>c.name==='web'&&c.status==='stopped');if(stoppedWeb)state.evidence.l2StoppedListedId=stoppedWeb.id;}persist();check();return}
+if(sub==='pull'){
+  if(a.length!==3)throw new Error('docker pull requires exactly one image reference.');
+  const image=a[2];if(!/^[\\w][\\w./:-]{0,127}$/.test(image))throw new Error('Invalid image reference.');
+  state.images=Array.isArray(state.images)?state.images:[];
+  if(state.images.includes(image)){out('Image is up to date: '+image,'muted');return}
+  state.images.push(image);out('Pulling from simulated registry: '+image);out('Status: Downloaded newer image for '+image,'good');persist();return
+}
+if(sub==='rmi'){
+  const refs=a.slice(2);if(!refs.length||refs.some(x=>x.startsWith('-')))throw new Error('docker rmi requires one or more image references. This lab does not model removal flags.');
+  const images=Array.isArray(state.images)?state.images:[];
+  for(const ref of refs){
+    if(!images.includes(ref))throw new Error('No such image: '+ref);
+    const used=state.containers.some(c=>c.image===ref);
+    if(used)throw new Error('Conflict: image '+ref+' is used by an existing container. Remove the container first.');
+  }
+  state.images=images.filter(x=>!refs.includes(x));refs.forEach(x=>out('Untagged: '+x,'good'));persist();return
+}
+if(sub==='image'){
+  if(a[2]!=='inspect'||a.length!==4)throw new Error('Supported syntax: docker image inspect IMAGE.');
+  const image=a[3],images=Array.isArray(state.images)?state.images:[];
+  if(!images.includes(image))throw new Error('No such image: '+image);
+  const slash=image.lastIndexOf('/'),colon=image.lastIndexOf(':'),tag=colon>slash?image.slice(colon+1):'latest',repo=colon>slash?image.slice(0,colon):image;
+  out(JSON.stringify([{Id:'sha256:simulated-'+image.replace(/[^a-zA-Z0-9]/g,'').slice(0,32),RepoTags:[repo+':'+tag],RepoDigests:[],Architecture:'amd64',Os:'linux',Size:0,Config:{Labels:{'io.dockside.simulator':'true'}}}],null,2),'muted');return
+}
 if(sub==='images'){out('REPOSITORY   TAG   IMAGE ID');const images=Array.isArray(state.images)?state.images:[];images.forEach(x=>{const slash=x.lastIndexOf('/'),colon=x.lastIndexOf(':'),tag=colon>slash?x.slice(colon+1):'latest',repo=colon>slash?x.slice(0,colon):x;out(repo+'   '+tag+'   simulated')});if(!images.length)out('No images in simulated local cache.','muted');return}
 if(sub==='version'){out('Docker version 27.0.0, build dockside-sim (simulated)');return}
 if(!['logs','exec','stop','start','restart','rm','inspect','stats'].includes(sub))throw new Error('Unknown command: '+sub+'. Try "docker help".');
