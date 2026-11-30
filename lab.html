@@ -97,7 +97,7 @@ B5:{q:'What does --memory 128m configure?',o:['A 128 MB disk volume.','A 128 MB 
 };
 const $=s=>document.querySelector(s);
 function blankState(){return {schemaVersion:2,current:1,containers:[],nextId:1,evidence:{},warmSeen:[],theme:'dark'}}
-let storageWarning='';
+let storageWarning='',recoveryNotice='';
 function isPlainObject(value){return !!value&&typeof value==='object'&&!Array.isArray(value)&&(Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null)}
 function normalizeContainer(raw){
   if(!isPlainObject(raw))return null;
@@ -149,11 +149,11 @@ function loadState(){
     const saved=localStorage.getItem(STORAGE_KEY);
     if(!saved)return blankState();
     const parsed=JSON.parse(saved);
-    if(!isPlainObject(parsed)){storageWarning='Saved lab data was not a valid object. A safe empty lab was loaded; the original browser value was left untouched.';return blankState()}
+    if(!isPlainObject(parsed)){recoveryNotice='Saved lab data was not a valid object. A safe empty lab was loaded; the original browser value was left untouched.';return blankState()}
     const normalized=normalizeState(parsed);
-    if(JSON.stringify(parsed)!==JSON.stringify(normalized))storageWarning='Some invalid or outdated saved lab fields were safely repaired. Valid containers and progress were retained.';
+    if(JSON.stringify(parsed)!==JSON.stringify(normalized))recoveryNotice='Some invalid or outdated saved lab fields were safely repaired. Valid containers and progress were retained.';
     return normalized;
-  }catch(e){storageWarning='Saved lab data could not be read. Your browser storage may be unavailable or the saved data may be damaged.';return blankState()}
+  }catch(e){recoveryNotice='Saved lab data could not be read. Your browser storage may be unavailable or the saved data may be damaged.';return blankState()}
 }
 let state=loadState();
 const requested=Number(new URLSearchParams(location.search).get('level'));
@@ -163,7 +163,7 @@ let warmIndex=0,warmCards=[],warmCorrect=0;
 function setStorageStatus(message,isError=false){const el=$('#persistenceStatus');if(!el)return;el.textContent=message;el.style.color=isError?'var(--accent)':'var(--muted)'}
 function persist(){
   state.current=current;state.schemaVersion=2;
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));if(storageWarning){setStorageStatus(storageWarning,true)}else setStorageStatus('Progress saved in this browser.')}
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageWarning='';setStorageStatus(recoveryNotice||'Progress saved in this browser.',!!recoveryNotice)}
   catch(e){storageWarning='Could not save lab state. Browser storage may be full, disabled, or unavailable.';setStorageStatus(storageWarning,true)}
   try{const c=JSON.parse(localStorage.getItem(COURSE_KEY)||'{}');const course=isPlainObject(c)?c:{};course.currentLevel=current;localStorage.setItem(COURSE_KEY,JSON.stringify(course))}
   catch(e){setStorageStatus(storageWarning||'Lab progress is saved, but course-level sync is unavailable.',true)}
@@ -275,7 +275,7 @@ $('#hint').onclick=()=>$('#hintText').textContent=lessons[current-1].hint;
 $('#nextTask').onclick=()=>{if(!checks().every(Boolean)){$('#hintText').textContent='Complete every mission check before moving on.';return}if(current<4){current++;persist();renderLesson();maybeWarmup()}else out('All four Run levels are complete. Return to the landscape to review your progress.','good')};
 $('#theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';persist()};
 document.documentElement.dataset.theme=state.theme;$('#theme').textContent=state.theme==='dark'?'Light theme':'Dark theme';
-if(storageWarning)setStorageStatus(storageWarning,true);else setStorageStatus('Progress saved in this browser.');
+if(storageWarning)setStorageStatus(storageWarning,true);else if(recoveryNotice)setStorageStatus(recoveryNotice,true);else setStorageStatus('Progress saved in this browser.');
 out('Welcome to the Dockside Docker simulator.','good');out('This is a simulated CLI. Type "docker help" to see modeled commands.','muted');renderWorld();renderLesson();maybeWarmup();
 </script>
 </body></html>
