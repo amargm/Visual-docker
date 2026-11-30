@@ -4,11 +4,11 @@ A mobile-first, static learning map and browser-based practice lab for the Docke
 
 ## Start here
 
-Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last Run level you visited. You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
+Open the GitHub Pages home page and choose **Start learning**. This opens L1, First container, in the interactive Run lab. Use **Resume** to return to the last implemented level you visited (currently L1–L7). You can also select any curriculum level to read its problem statement, concepts introduced and recall prerequisites.
 
 ## Run locally
 
-Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`.
+Open `index.html` in a browser. No package installation or build step is required. The Run lab is available at `lab.html`; the image-building labs are `build.html` and `build-cache.html`, and the registry lab is `registry.html`.
 
 ## GitHub Pages
 
@@ -76,6 +76,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 - Simulated `docker build` and `docker history`; no real BuildKit or npm execution
 
 > L6 models common cache behavior for learning. Actual cache decisions can depend on builder implementation, file metadata and instruction semantics.
+
+
+## Sprint 6 — Share an image (L7)
+
+- Separate interactive registry lab with a visual flow from Machine A → registry → Machine B
+- Simulated `docker tag`, `docker login`, `docker push`, `docker pull`, `docker images` and `docker logout`
+- Separate local image stores for two machines and a remote registry tag store
+- Registry-qualified image references, repository paths and tags
+- Mission checks for tagging, pushing and pulling the same image reference
+- State persists locally in the browser; no external registry or credentials are used
+
+> L7 is a local educational simulation. It does not contact Docker Hub or any real registry, authenticate a real account, upload image layers, or create a real image. The training login uses no password.
 
 ## Remaining curriculum work
 
