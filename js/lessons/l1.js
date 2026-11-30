@@ -15,7 +15,7 @@ global.DOCKSIDE_L1_LESSON={
  watch:[{command:'docker run nginx',annotations:[{token:'docker',says:'the tool that talks to the Docker engine'},{token:'run',says:'create and start a container'},{token:'nginx',says:'which image blueprint to use'}]}],
  predict:[{id:'predict-port',prompt:'After this, can customers reach the site?',options:[{thumb:'door-closed',icon:'🚪',label:'Door closed · not reachable'},{thumb:'door-open',icon:'🚪',label:'Door open · reachable'}],correctIndex:0,explainWrong:{1:'The container starts, but no host port was published. Running is not the same as reachable.'}}],
  try:[
- {rung:'worked',concept:'container',instruction:'The command is filled in. Press Enter and watch the container appear.',prefill:'docker run -p 8080:80 nginx',expected:'docker run -p 8080:80 nginx',accept:['docker run -p 8080:80 nginx']},
+ {rung:'worked',concept:'port-publishing',instruction:'The command is filled in. Press Enter and watch the container appear.',prefill:'docker run -p 8080:80 nginx',expected:'docker run -p 8080:80 nginx',accept:['docker run -p 8080:80 nginx']},
  {rung:'completion',concept:'container',instruction:'Complete the command by naming your container. Choose one flag, then press Enter.',template:'docker run -d ___ nginx',choices:['--name web','--name site','--name api'],prefill:'',expected:'docker run -d --name web nginx',accept:['docker run -d --name web nginx']},
  {rung:'free',concept:'docker-run',instruction:'Situation: your teammate asks what is running right now. Use the terminal to show the running containers.',goal:'A teammate asks what is running right now. Show the running containers.',prefill:'',accept:['docker ps']}
  ],
