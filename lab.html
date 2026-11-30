@@ -202,8 +202,9 @@ if(sub==='ps'){
     if(flag==='-a'||flag==='--all')all=true;
     else if(flag==='-q'||flag==='--quiet')quiet=true;
     else if(flag==='--no-trunc')noTrunc=true;
-    else if(flag==='--filter'||flag==='-f'){
-      const value=a[++i];if(!value||value.startsWith('-'))throw new Error('docker ps --filter requires key=value.');
+    else if(flag==='--filter'||flag==='-f'||flag.startsWith('--filter=')||flag.startsWith('-f=')){
+      const value=flag==='--filter'||flag==='-f'?a[++i]:flag.slice(flag.startsWith('--filter=')?9:3);
+      if(!value||value.startsWith('-'))throw new Error('docker ps --filter requires key=value.');
       const at=value.indexOf('=');if(at<1)throw new Error('Invalid filter "'+value+'". Use key=value.');
       const key=value.slice(0,at),val=value.slice(at+1);
       if(!['status','name','ancestor'].includes(key)||!val)throw new Error('Supported docker ps filters: status=running|exited, name=TEXT, ancestor=IMAGE.');
