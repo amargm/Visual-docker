@@ -32,7 +32,9 @@ The repository is configured to publish from the `main` branch root. Every push 
 - L4: memory limits, inspect/stats and container isolation concepts
 - Image lifecycle: simulated `docker pull`, `docker images`, `docker image inspect` and `docker rmi`
 - `docker ps` supports `-a`, quiet IDs (`-q`), full IDs (`--no-trunc`) and `status`, `name` and `ancestor` filters
-- `docker inspect` reports container state, port bindings, network details, environment and memory configuration
+- `docker inspect` reports container state, start/finish timestamps, exit code, restart count, port bindings, network details, environment and memory configuration
+- Stop/start/restart and forced removal update persisted lifecycle state; `docker rm -f` models SIGKILL with exit code 137
+- Restart policies are stored and shown as configuration; automatic daemon-driven restarts are not simulated
 - `docker stats [CONTAINER] --no-stream` reports deterministic simulated CPU and memory estimates; stopped containers are rejected
 - Container start/restart enforce host-port conflicts; cached images remain after containers are removed
 - Guided missions, hints, command examples, live container inspector and completion checks
