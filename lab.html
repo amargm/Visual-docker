@@ -190,7 +190,33 @@ function requireContainer(sub,name){if(!name)throw new Error('docker '+sub+' req
 function assertHostPortsAvailable(container){for(const p of container.ports){const owner=state.containers.find(other=>other!==container&&other.status==='running'&&other.ports.some(bound=>bound.host===p.host));if(owner)throw new Error('Cannot start '+container.name+': host port '+p.host+' is already allocated by running container '+owner.name+'. Stop or reconfigure the other container first.')}}
 function execute(raw){const cmd=raw.trim();if(!cmd)return;promptLine(cmd);try{const a=tokenize(cmd);if(a[0]!=='docker')throw new Error('This lab accepts docker CLI commands. Try "docker help".');const sub=a[1];if(!sub||sub==='help'){out('Supported commands: run, ps, logs, exec, stop, start, restart, rm, inspect, stats, images, pull, rmi, image inspect, version');out('Options modeled: run -d --name -p -e --memory --restart; ps -a; rm -f; pull; rmi; image inspect.','muted');return}
 if(sub==='run'){parseRun(a.slice(2));return}
-if(sub==='ps'){const all=a.slice(2).every(x=>x==='-a'||x==='--all')&&a.length>2;if(a.slice(2).some(x=>!['-a','--all'].includes(x)))throw new Error('Unsupported docker ps option. Try docker ps or docker ps -a.');const list=state.containers.filter(c=>all||c.status==='running');out('CONTAINER ID   IMAGE       STATUS       PORTS        NAMES');list.forEach(c=>out(c.id.slice(0,12)+'   '+c.image+'   '+(c.status==='running'?'Up':'Exited')+'   '+(c.ports.map(p=>p.display).join(',')||'—')+'   '+c.name));if(!list.length)out(all?'No containers.':'No running containers.','muted');if(current===1&&list.some(c=>c.name==='web'&&c.status==='running'))state.evidence.l1Ps=true;if(current===2&&all){const stoppedWeb=state.containers.find(c=>c.name==='web'&&c.status==='stopped');if(stoppedWeb)state.evidence.l2StoppedListedId=stoppedWeb.id;}persist();check();return}
+if(sub==='ps'){
+  let all=false,quiet=false,noTrunc=false;const filters=[];
+  for(let i=2;i<a.length;i++){
+    const flag=a[i];
+    if(flag==='-a'||flag==='--all')all=true;
+    else if(flag==='-q'||flag==='--quiet')quiet=true;
+    else if(flag==='--no-trunc')noTrunc=true;
+    else if(flag==='--filter'||flag==='-f'){
+      const value=a[++i];if(!value||value.startsWith('-'))throw new Error('docker ps --filter requires key=value.');
+      const at=value.indexOf('=');if(at<1)throw new Error('Invalid filter "'+value+'". Use key=value.');
+      const key=value.slice(0,at),val=value.slice(at+1);
+      if(!['status','name','ancestor'].includes(key)||!val)throw new Error('Supported docker ps filters: status=running|exited, name=TEXT, ancestor=IMAGE.');
+      if(key==='status'&&!['running','exited'].includes(val))throw new Error('Status filter must be running or exited.');
+      filters.push({key,value:val});
+    }else throw new Error('Unsupported docker ps option: '+flag+'. Supported: -a, -q, --no-trunc, --filter.');
+  }
+  let list=state.containers.filter(c=>all||c.status==='running');
+  for(const f of filters)list=list.filter(c=>f.key==='status'?c.status=== (f.value==='exited'?'stopped':'running'):f.key==='name'?c.name.includes(f.value):c.image===f.value||c.image.startsWith(f.value+':'));
+  if(quiet){list.forEach(c=>out(noTrunc?c.id:c.id.slice(0,12)));}else{
+    out('CONTAINER ID   IMAGE       STATUS       PORTS        NAMES');
+    list.forEach(c=>out((noTrunc?c.id:c.id.slice(0,12))+'   '+c.image+'   '+(c.status==='running'?'Up':'Exited')+'   '+(c.ports.map(p=>p.display).join(',')||'—')+'   '+c.name));
+  }
+  if(!list.length)out(quiet?'':all?'No containers.':'No running containers.','muted');
+  if(current===1&&list.some(c=>c.name==='web'&&c.status==='running'))state.evidence.l1Ps=true;
+  if(current===2&&all){const stoppedWeb=state.containers.find(c=>c.name==='web'&&c.status==='stopped');if(stoppedWeb&&list.some(c=>c.id===stoppedWeb.id))state.evidence.l2StoppedListedId=stoppedWeb.id;}
+  persist();check();return
+}
 if(sub==='pull'){
   if(a.length!==3)throw new Error('docker pull requires exactly one image reference.');
   const image=a[2];if(!/^[\w][\w./:-]{0,127}$/.test(image))throw new Error('Invalid image reference.');
