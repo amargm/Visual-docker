@@ -162,6 +162,18 @@ The repository is configured to publish from the `main` branch root. Every push 
 
 > L13 is an educational browser simulation. It does not parse arbitrary Compose YAML, invoke Docker Compose, create containers, networks or volumes, or contact registries. The simplified parser recognizes a focused subset of common Compose fields. Real Compose behavior depends on the Compose specification and runtime configuration.
 
+
+## Sprint 13 — Order and configuration (L14)
+
+- Added an interactive startup-race simulation comparing short-form `depends_on`, long-form `condition: service_healthy`, and application retry behavior
+- Visualizes database process startup, healthcheck success, API waiting, connection failure and recovery
+- Editable Compose dependency example with a focused validator for the healthcheck and healthy condition
+- Runtime environment resolver for APP_ENV, API_PORT, DB_HOST and a redacted DB_PASSWORD value
+- Mission tracks startup ordering, readiness strategy, dependency configuration and environment resolution
+- L14 is linked from the curriculum map and Resume; lab state persists in browser local storage
+
+> L14 is an educational browser simulation. It does not start real containers or verify a real database healthcheck. The configuration checker validates a focused example, not the complete Compose specification. Real secret management and readiness behavior depend on the deployment environment and application.
+
 ## Remaining curriculum work
 
 Interactive Build, Connect, Assemble and harden, Kubernetes, Operations and Capstone lessons are not yet implemented. Their curriculum outlines and checkpoint integrated tasks are visible in the map.
