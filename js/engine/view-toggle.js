@@ -12,11 +12,11 @@
   function mount(root,onChange){
     if(!root)return;
     const buttons=root.querySelectorAll('[data-view-mode]');
-    buttons.forEach(b=>b.addEventListener('click',()=>{
+    buttons.forEach(b=>b.onclick=()=>{
       const real=b.dataset.viewMode==='real';
       buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
       apply(root,real);if(onChange)onChange(real);
-    }));
+    };
     apply(root,false);
   }
   global.DocksideViewToggle={apply,mount};
