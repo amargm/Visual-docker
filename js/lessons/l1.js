@@ -15,7 +15,7 @@ global.DOCKSIDE_L1_LESSON={
  try:[
  {rung:'worked',concept:'container',instruction:'The command is filled in. Press Enter and watch the container appear.',prefill:'docker run -p 8080:80 nginx',expected:'docker run -p 8080:80 nginx',accept:['docker run -p 8080:80 nginx']},
  {rung:'completion',concept:'container',instruction:'Complete the command by naming your container. Choose one flag, then press Enter.',template:'docker run -d ___ nginx',choices:['--name web','-p 8080:80','--memory 128m'],prefill:'',expected:'docker run -d --name web nginx',accept:['docker run -d --name web nginx']},
- {rung:'free',concept:'docker-run',instruction:'Situation: the launch is starting. Get the website running in the background with the name web.',goal:'Launch the website in the background and give it the name web.',prefill:'',accept:['docker run -d --name web nginx']}
+ {rung:'free',concept:'docker-run',instruction:'Situation: your teammate asks what is running right now. Use the terminal to show the running containers.',goal:'A teammate asks what is running right now. Show the running containers.',prefill:'',accept:['docker ps']}
  ],
  recall:[
  {type:'scene-pick',prompt:'Which scene shows a stopped container?',correct:'stopped',options:[{value:'stopped',icon:'📦',label:'A crate resting with a paused marker'},{value:'running',icon:'📦',label:'A crate glowing and running'},{value:'image',icon:'📘',label:'A blueprint in the catalogue'}]},
